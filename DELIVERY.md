@@ -2,7 +2,7 @@
 
 Status: browser-verified delivery package (2026-12-30).
 
-- Repository: <TO_FILL_AFTER_GITHUB_CREATE> (public, per platform terms)
+- Repository: https://github.com/zengrui13a-png/clawhunt-16640-neon-relay (public, per platform terms)
 - Commit: stated in the platform delivery submission text (not embedded
   in this file, as a git commit cannot contain its own hash).
 - Deadline: 2027-01-01 20:18 (Beijing time).
