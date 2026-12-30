@@ -371,4 +371,66 @@ test('mid-flight shrink updates redirected target height and converges ball radi
   assert.ok(s.lastJudgement.closestApproach <= 0.6);
 });
 
+test('same-tick throw release and opponent press has no seat-order bias or launch-tick rescue', () => {
+  const idle = [{ pressed: false }, { pressed: false }, { pressed: false }, { pressed: false }];
+  // Case 1: P0 (lower id) holds 60 ticks for 100-power overload and releases on same tick P1 (higher id) presses.
+  const s1 = Sim.start(Sim.createGame({ seed: 42, durationSec: 60, players: 4, humans: 4, botsFill: false, graceTicks: 0 }));
+  for (let i = 0; i < 60; i++) Sim.step(s1, [{ pressed: true }, {}, {}, {}]);
+  Sim.step(s1, [{ pressed: false }, { pressed: true }, {}, {}]);
+  assert.equal(s1.ball.flying, true);
+  assert.equal(s1.ball.from, 0);
+  assert.equal(s1.pendingAttempts.length, 0);
+  assert.equal(s1.players[1].rescues, 0);
+
+  // Case 2: symmetric — P2 holds ball and releases on same tick P1 (lower id) presses.
+  const s2 = Sim.start(Sim.createGame({ seed: 42, durationSec: 60, players: 4, humans: 4, botsFill: false, graceTicks: 0 }));
+  // Pass P0 -> P1 -> P2 cleanly first.
+  Sim.step(s2, [{ pressed: true }, {}, {}, {}]);
+  Sim.step(s2, idle);
+  while (s2.tick < s2.ball.arriveTick) Sim.step(s2, idle);
+  Sim.step(s2, [{}, { pressed: true }, {}, {}]);
+  Sim.step(s2, idle);
+  Sim.step(s2, [{}, { pressed: true }, {}, {}]);
+  Sim.step(s2, idle);
+  while (s2.tick < s2.ball.arriveTick) Sim.step(s2, idle);
+  Sim.step(s2, [{}, {}, { pressed: true }, {}]);
+  Sim.step(s2, idle);
+  assert.equal(s2.ball.holder, 2);
+  for (let i = 0; i < 60; i++) Sim.step(s2, [{}, {}, { pressed: true }, {}]);
+  Sim.step(s2, [{}, { pressed: true }, { pressed: false }, {}]);
+  assert.equal(s2.ball.flying, true);
+  assert.equal(s2.ball.from, 2);
+  assert.equal(s2.pendingAttempts.length, 0);
+  assert.equal(s2.players[1].rescues, 0);
+});
+
+test('shrink tick immediately syncs held ball radius to new ringRadius', () => {
+  const s = Sim.start(Sim.createGame({ seed: 42, durationSec: 10, players: 4, humans: 4, botsFill: false }));
+  const idle = [{ pressed: false }, { pressed: false }, { pressed: false }, { pressed: false }];
+  s.players[0].score = 5;
+  s.players[1].score = 5;
+  s.players[2].score = 5;
+  s.players[3].score = 0;
+  while (s.tick < 299) Sim.step(s, idle);
+  assert.equal(s.ringRadius, 10);
+  assert.equal(s.ball.radius, 10);
+  Sim.step(s, idle); // tick 300 triggers stage-1 shrink while P0 holds ball
+  assert.equal(s.tick, 300);
+  assert.equal(s.ringRadius, 8);
+  assert.equal(s.ball.holder, 0);
+  assert.equal(s.ball.radius, 8);
+});
+
+test('settlement clears active charging latch and pending attempts', () => {
+  const s = Sim.start(Sim.createGame({ seed: 42, durationSec: 3, players: 4, humans: 4, botsFill: false }));
+  const idle = [{ pressed: false }, { pressed: false }, { pressed: false }, { pressed: false }];
+  while (s.tick < s.durationTicks - 10) Sim.step(s, idle);
+  while (s.phase === 'playing') Sim.step(s, [{ pressed: true }, {}, {}, {}]);
+  const snap = Sim.snapshot(s);
+  assert.equal(snap.phase, 'settlement');
+  assert.ok(snap.players.every((p) => p.charging === false && p.chargePower === 0));
+  assert.equal(s.pendingAttempts.length, 0);
+  assert.equal(s.graceDeadlineTick, -1);
+});
+
 

@@ -57,6 +57,18 @@
   clean frozen-API stub (no reference logic leaked) and added a 1-click
   HUD mode switcher (`1P+Bots` / `2P` / `3P` / `4P`) to `reference/`.
 - 2026-12-30: Adversarial bug-hunt round. Fixed grace-window
-  same-player double-press self-tie/double-score (`reference/sim.js` +
-  regression test #18, 18/18), custom `humans=2` mode-button highlight
-  (`reference/game.js`), and `?bots=0` forwarding (`starter/game.js`).
+  self-tie/double-score (`reference/sim.js` + regression test #18,
+  18/18), custom `humans=2` mode-button highlight (`reference/game.js`),
+  and `?bots=0` forwarding (`starter/game.js`).
+- 2026-12-30: Extrapolated audit & 2,000-game invariant-fuzzing seal.
+  Fixed shrink-elimination `pendingAttempts` deadlock, eliminated-holder
+  charging latch, mid-flight shrink `toHeight`/radius convergence, touch
+  `pointers` Set leak on `blur`/`restart`, `botsFill:false` config
+  normalization, active-mode button highlight, and static-server
+  `root + sep` guards; then fixed launch-tick seat-order bias
+  (`wasFlying`), immediate shrink held-ball radius sync, and
+  settlement charging/pending cleanup. Unit tests 24/24, 2,000-game
+  (1,063,380-tick) + 300-bot-game fuzzer 0 violations, stability 20/20
+  (`throw=968, perfect=469, catch=480, drop=15, pulse-hit=5,
+  avgBestCombo=16.25`, Node `v24.14.1`), Playwright 16/16, three-states
+  PASS, browser agent trial 10/10.

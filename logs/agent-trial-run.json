@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-30T03:51:14.819Z",
+  "generatedAt": "2026-12-30T04:16:38.009Z",
   "method": "real Chromium browser + physical keyboard events + read-only __GAME_STATE__ (no test hook)",
   "engineVersion": "2.25.0",
   "phase": "settlement",
@@ -64,8 +64,8 @@
     ],
     "pauseCheck": {
       "ok": true,
-      "pausedTick": 93,
-      "after250msTick": 93
+      "pausedTick": 94,
+      "after250msTick": 94
     },
     "inputLocked": true,
     "restartOk": true,
@@ -101,9 +101,9 @@
     },
     "rescueDetail": {
       "player": 1,
-      "dtTicks": -7,
+      "dtTicks": -8,
       "overload": true,
-      "closestApproach": 0.4997
+      "closestApproach": 0.5321
     },
     "attemptLog": [
       {
@@ -132,16 +132,16 @@
         "launched": {
           "flying": true,
           "overload": true,
-          "power": 100,
+          "power": 98,
           "target": 0,
-          "tick": 148,
-          "arriveTick": 165
+          "tick": 150,
+          "arriveTick": 168
         },
         "lastJudgement": {
           "player": 1,
           "kind": "rescue",
-          "dtTicks": -7,
-          "closestApproach": 0.5,
+          "dtTicks": -8,
+          "closestApproach": 0.532,
           "blocked": false,
           "overload": true
         }

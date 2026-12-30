@@ -410,6 +410,7 @@
     state.shrinkStage = stage;
     state.ringRadius = stage === 1 ? 8 : 6;
     state.players.forEach(function (p) { p.laneRadius = state.ringRadius; });
+    if (state.ball.holder !== null) state.ball.radius = state.ringRadius;
     var alive = alivePlayers(state);
     if (alive.length > 2) {
       var lowest = alive.slice().sort(function (a, b) {
@@ -463,6 +464,12 @@
 
   function settle(state) {
     state.phase = 'settlement';
+    state.players.forEach(function (p) {
+      p.chargeStartTick = -1;
+      p.held = false;
+    });
+    state.pendingAttempts = [];
+    state.graceDeadlineTick = -1;
     var alive = alivePlayers(state);
     var pool = alive.length ? alive : state.players;
     var best = Math.max.apply(null, pool.map(function (p) { return p.score; }));
@@ -502,6 +509,7 @@
     }
 
     // Inputs: edge detection with held latch (repeat presses ignored).
+    var wasFlying = state.ball.flying;
     state.players.forEach(function (p) {
       var input = inputs[p.id] || { pressed: false };
       var pressed = !!input.pressed && p.alive;
@@ -511,7 +519,7 @@
       if (edgeDown) {
         if (state.ball.holder === p.id) {
           p.chargeStartTick = state.tick;
-        } else if (state.ball.flying) {
+        } else if (wasFlying) {
           var alreadyQueued = state.pendingAttempts.some(function (a) {
             return a.player === p.id;
           });

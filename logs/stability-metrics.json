@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-30T03:50:59.083Z",
+  "generatedAt": "2026-12-30T04:16:22.285Z",
   "tool": "tools/stability.mjs",
   "scope": "headless sim only (reference/sim.js, bots fill 4 seats); no rendering",
   "node": "v24.14.1",
@@ -37,7 +37,7 @@
     "passed": 20,
     "failed": 0,
     "seed42ReplayIdentical": true,
-    "seed42SnapshotSha256": "b513e5e5cfaea24a4c28df5e486c83f04b9383145c0b83390b5126689f38b098",
+    "seed42SnapshotSha256": "3dd867e975706ab951554f743e8a8ac19e57102d6b926a19b98a816dafc33c8b",
     "winnerDistribution": {
       "player1": 6,
       "tie": 2,
@@ -61,7 +61,7 @@
       "drop": 15,
       "pulse-hit": 5
     },
-    "totalWallMs": 149
+    "totalWallMs": 153.7
   },
   "games": [
     {
@@ -105,8 +105,8 @@
         "eliminate": 2,
         "settlement": 1
       },
-      "snapshotSha256": "b513e5e5cfaea24a4c28df5e486c83f04b9383145c0b83390b5126689f38b098",
-      "wallMs": 18.5,
+      "snapshotSha256": "3dd867e975706ab951554f743e8a8ac19e57102d6b926a19b98a816dafc33c8b",
+      "wallMs": 18.3,
       "pass": true,
       "failures": []
     },
@@ -151,8 +151,8 @@
         "eliminate": 2,
         "settlement": 1
       },
-      "snapshotSha256": "b513e5e5cfaea24a4c28df5e486c83f04b9383145c0b83390b5126689f38b098",
-      "wallMs": 8.6,
+      "snapshotSha256": "3dd867e975706ab951554f743e8a8ac19e57102d6b926a19b98a816dafc33c8b",
+      "wallMs": 8.3,
       "pass": true,
       "failures": []
     },
@@ -199,7 +199,7 @@
         "settlement": 1
       },
       "snapshotSha256": "2cf10501dfc0a6d919c4673463f0354071dc8e8cf5af9fe214d8ce861ff7ae1e",
-      "wallMs": 7.8,
+      "wallMs": 8.6,
       "pass": true,
       "failures": []
     },
@@ -246,7 +246,7 @@
         "settlement": 1
       },
       "snapshotSha256": "83f148e8d641ab694612d4262f34f47174a38a2ede0a590567923feae0bdc759",
-      "wallMs": 7.3,
+      "wallMs": 7.4,
       "pass": true,
       "failures": []
     },
@@ -293,7 +293,7 @@
         "settlement": 1
       },
       "snapshotSha256": "79f03c473b2a9febae11dbce304cb69e6da98ae67c9e2cd0c410bf0e3782e054",
-      "wallMs": 6.6,
+      "wallMs": 6.5,
       "pass": true,
       "failures": []
     },
@@ -340,7 +340,7 @@
         "settlement": 1
       },
       "snapshotSha256": "96867d3586f18f704524bd6ba128b27606f6ec9d03daf48a6a49a1dfaca89677",
-      "wallMs": 6.8,
+      "wallMs": 8.5,
       "pass": true,
       "failures": []
     },
@@ -387,7 +387,7 @@
         "settlement": 1
       },
       "snapshotSha256": "7b085cd2637a26ca924c4f7250d18d864682ef4c937f9736bdec7e8da3327f00",
-      "wallMs": 6.8,
+      "wallMs": 6.5,
       "pass": true,
       "failures": []
     },
@@ -433,8 +433,8 @@
         "eliminate": 2,
         "settlement": 1
       },
-      "snapshotSha256": "d7d2dc0bc176fc517d3001ea63f05b53f358c2acf1f8820434a51dc7c9784adc",
-      "wallMs": 7.3,
+      "snapshotSha256": "8341edb473e3e08cacf90ab5677e8fe1f4fdb28af36c77d55a0f9ffab61a3e46",
+      "wallMs": 7.6,
       "pass": true,
       "failures": []
     },
@@ -481,7 +481,7 @@
         "settlement": 1
       },
       "snapshotSha256": "4d3136b3de87455185d66c9528854a38eeca9a78ace023075ad5f604d5d065ba",
-      "wallMs": 6.9,
+      "wallMs": 7.5,
       "pass": true,
       "failures": []
     },
@@ -527,7 +527,7 @@
         "settlement": 1
       },
       "snapshotSha256": "bee370c0b98a6e23bd973e1250324cd3bcbf9a0e11078b404e3c6aacaf70dcbe",
-      "wallMs": 6.3,
+      "wallMs": 6.5,
       "pass": true,
       "failures": []
     },
@@ -573,8 +573,8 @@
         "eliminate": 2,
         "settlement": 1
       },
-      "snapshotSha256": "cef4cc4bfd5b7a02d2d6fec48881421493139439f9d18cc4ca37116413545b05",
-      "wallMs": 7.3,
+      "snapshotSha256": "3afabf61cf316bb941be5d5b64e12224ed3dce2b24e66f9e2ac615726792053e",
+      "wallMs": 7.4,
       "pass": true,
       "failures": []
     },
@@ -620,7 +620,7 @@
         "settlement": 1
       },
       "snapshotSha256": "4083d238599a7f3b016758b887f87102a7a32aa17bfd1cb1c3f6734b7c2dd5f6",
-      "wallMs": 6.4,
+      "wallMs": 6.3,
       "pass": true,
       "failures": []
     },
@@ -666,8 +666,8 @@
         "drop": 1,
         "settlement": 1
       },
-      "snapshotSha256": "23143986e339a9908ed533e0f75f92b3e46bd1b36cdb4f5ab2fdb592ff55911f",
-      "wallMs": 6.1,
+      "snapshotSha256": "7ca5f9ca0673372c610ca1033df5225d070133712d98e7e28b0551f46ab2a4b5",
+      "wallMs": 6.7,
       "pass": true,
       "failures": []
     },
@@ -714,7 +714,7 @@
         "settlement": 1
       },
       "snapshotSha256": "34f1d5435d6464237d34e5e1eb4c1993ae4850b27320a8751c3dfac18974b657",
-      "wallMs": 6.4,
+      "wallMs": 6,
       "pass": true,
       "failures": []
     },
@@ -759,7 +759,7 @@
         "eliminate": 2,
         "settlement": 1
       },
-      "snapshotSha256": "42959cc02cb5eba4197efd6895355dbee1d5cb9cee705c7087cba326bf454147",
+      "snapshotSha256": "973ada3be957fd1c37c43291cb6b9870df7d75a792c8c70ac63410246637a3fb",
       "wallMs": 6.2,
       "pass": true,
       "failures": []
@@ -806,7 +806,7 @@
         "drop": 1,
         "settlement": 1
       },
-      "snapshotSha256": "abfe34a285d60789c1ac6825680b2bdf65520bf888e7b3fb9cebc8a829a41047",
+      "snapshotSha256": "f7335b264a57e24eb37f16cb2e22008def478630c49874bfb8b6b146ea9adf71",
       "wallMs": 5.9,
       "pass": true,
       "failures": []
@@ -854,8 +854,8 @@
         "eliminate": 2,
         "settlement": 1
       },
-      "snapshotSha256": "3aa61d1af4ce188c25684e22bf6d777f6b44db7176b98f66aa8a5e64d3aac358",
-      "wallMs": 6,
+      "snapshotSha256": "b88fd04e8a02c643d0155fadb5ab1337197bc36b8fa7eade01bd721e338e6540",
+      "wallMs": 6.4,
       "pass": true,
       "failures": []
     },
@@ -900,8 +900,8 @@
         "eliminate": 2,
         "settlement": 1
       },
-      "snapshotSha256": "ec61005b1d35ad6547edf5072264d781b0cadc49d8588450e8723973de4723d9",
-      "wallMs": 5.9,
+      "snapshotSha256": "95497856e111fb6fe7800410aaa0016de6c10b6d36fd448fbc1ed8fd20d5be18",
+      "wallMs": 6,
       "pass": true,
       "failures": []
     },
@@ -948,7 +948,7 @@
         "settlement": 1
       },
       "snapshotSha256": "c2a6d5603c2ea1abe8416060dc37cffba85c0782acafad1cf36aba9c0b236609",
-      "wallMs": 6.1,
+      "wallMs": 6,
       "pass": true,
       "failures": []
     },
@@ -995,8 +995,8 @@
         "drop": 1,
         "settlement": 1
       },
-      "snapshotSha256": "fb7b570eb109512cc1baef36f858233d6431973f7721e7a037eb19124523c52b",
-      "wallMs": 9.6,
+      "snapshotSha256": "c0fd66d3ccb4e98da50faa01129a1e96838ee6bf2c586bf16ea9a3b59fd4e014",
+      "wallMs": 10.5,
       "pass": true,
       "failures": []
     }

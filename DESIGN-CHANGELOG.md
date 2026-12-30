@@ -72,3 +72,16 @@
   Fixed `reference/game.js` mode-switch highlight for custom
   `humans`/`players` mixes (`1P+Bots` active only when `humans=1` and
   `players=4`). Passed `?bots=0` through in `starter/game.js`.
+- 2026-12-30: Extrapolated audit & 2,000-game invariant-fuzzing seal.
+  Hardened `maybeShrink()`/`resolveAttempts()` (purge eliminated
+  players from `pendingAttempts`, clear `chargeStartTick`/`held`, sync
+  redirected `toHeight` and held `ball.radius`), converged normal-pass
+  `ball.radius` to `ringRadius`, latched `wasFlying` for same-tick
+  launch symmetry, cleared charging/pending latches in `settle()`,
+  cleared touch `pointers` Sets on `clearHeld()`, normalized `humans`
+  when `botsFill:false`, and hardened static-server `root + sep`
+  guards. Final evidence: 24/24 unit tests, 2,000-game (1,063,380-tick)
+  invariant fuzzing 0 violations, stability 20/20 (`throw=968,
+  perfect=469, catch=480, drop=15, pulse-hit=5, avgBestCombo=16.25`,
+  Node `v24.14.1`), Playwright 16/16, three-states PASS, browser agent
+  trial 10/10.

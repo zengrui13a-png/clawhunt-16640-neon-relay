@@ -4,7 +4,7 @@
 
 Method: 20 full-length (60 s) bot-only games via
 `tools/stability.mjs` + 13 Node unit tests (that round's count;
-current suite is 16/16). No browser play was
+current suite is 24/24). No browser play was
 possible (`vendor/playcanvas.min.js` pending), so this round says
 nothing about rendering, HUD, touch feel or human playability.
 Full record and R1–R5 scoring (4/10, pass = 10/10 not met):
@@ -60,14 +60,16 @@ observed, engine 2.25.0, external requests 0, console/page errors 0.
 `node tools/agent-trial.mjs` using physical keyboard events and
 read-only `window.__GAME_STATE__()` only (no test hook):
 - Session A (seed 42, 10 s, seat 1 vs 3 bots): `scores [0, 7, 2, 4]`
-  (Player 2 bot won), `KeyP` pause froze `tick=90` across 250 ms,
+  (Player 2 bot won), `KeyP` pause froze `tick=94` across 250 ms,
   settlement input locked, `#restart` reset scores to 0
   (`logs/settlement.png`).
 - Session B (`?bots=0`, pure-human real keys): triggered `intercept`
-  (`dtTicks=-3`, `closestApproach=0.4253`, same layer 1) and overload
-  `rescue` (`power=100`, `dtTicks=-7`, `closestApproach=0.4997`).
+  (`dtTicks=0`, `closestApproach=0.4`, same layer 1) and overload
+  `rescue` (`power=98`, `dtTicks=-8`, `closestApproach=0.5321`).
 All four judgement kinds observed directly in browser (`10/10`),
-Node unit tests 18/18 (incl. grace double-press dedup regression),
+Node unit tests 24/24 (incl. grace double-press dedup, shrink boundary,
+launch-tick symmetry, and settlement latch regressions),
+2,000-game invariant fuzzing 0 violations,
 external/console/page errors all 0 (`logs/agent-trial-run.json`).
 
 Note on bot behaviour: the rule bots play a conservative pass/catch

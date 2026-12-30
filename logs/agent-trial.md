@@ -7,28 +7,28 @@ NO test hook):
 - **Session A (main match, `?seed=42&duration=10&players=4&humans=1`)**:
   seat 1 (`KeyA`) vs 3 bots reached settlement (`scores: [0, 7, 2, 4]`,
   winner Player 2 bot), observed `catch`/`perfect`, `pulse`, `eliminate`,
-  and `settlement`; verified `KeyP` pause froze `tick=90` across 250 ms
+  and `settlement`; verified `KeyP` pause froze `tick=94` across 250 ms
   and resumed cleanly; verified settlement input lock (`KeyA` changed
   nothing); verified `#restart` click reset to `playing` with all
   scores 0. Screenshot: `logs/settlement.png`.
 - **Session B (pure-human `?seed=42&duration=180&players=4&bots=0`)**:
-  physical keys drove a real `intercept` (`player=3`, `dtTicks=-3`,
-  `closestApproach=0.4253`, `playerLayer=1`, `targetLayer=1`) and a real
-  overload throw (`power=100`, `overload=true`) + `rescue` (`player=1`,
-  `dtTicks=-7`, `closestApproach=0.4997`).
+  physical keys drove a real `intercept` (`player=3`, `dtTicks=0`,
+  `closestApproach=0.4`, `playerLayer=1`, `targetLayer=1`) and a real
+  overload throw (`power=98`, `overload=true`) + `rescue` (`player=1`,
+  `dtTicks=-8`, `closestApproach=0.5321`).
 
 Environment: Chromium (SwiftShader), 1280×720, PlayCanvas `2.25.0`,
 `external=0`, `consoleErrors=0`, `pageErrors=0`. Raw JSON:
 `logs/agent-trial-run.json`. Supplementary executable evidence:
-`npm run verify` (16/16 Playwright PASS, 18/18 Node sim tests,
+`npm run verify` (16/16 Playwright PASS, 24/24 Node sim tests,
 20/20 stability, `logs/three-states.md` PASS).
 
 | ID | Score | Basis |
 |----|-------|-------|
 | R1 | **2/2** | All 4 judgement kinds (`catch`, `perfect`, `intercept`, `rescue`) observed directly in Chromium via physical keys (`logs/agent-trial-run.json`) |
 | R2 | **2/2** | Seed-42 replay & 50 ms grace verified in Node/Playwright 05–08; four physical keys (`KeyA`/`KeyL`/`KeyV`/`KeyN`) exercised in `?bots=0` without cross-talk |
-| R3 | **2/2** | `pulse`, `eliminate`, `settlement` observed directly in browser trial; stability 20/20 covers `pulse=88`, `speed=80`, `eliminate=40`, `pulse-hit=6` |
-| R4 | **2/2** | Bots filled 4, `KeyP` pause froze tick 90, settlement input locked, `#restart` reset all scores to 0, screenshot saved (`logs/settlement.png`) |
+| R3 | **2/2** | `pulse`, `eliminate`, `settlement` observed directly in browser trial; stability 20/20 covers `pulse=88`, `speed=80`, `eliminate=40`, `pulse-hit=5` |
+| R4 | **2/2** | Bots filled 4, `KeyP` pause froze tick 94, settlement input locked, `#restart` reset all scores to 0, screenshot saved (`logs/settlement.png`) |
 | R5 | **2/2** | Zero external requests, zero console/page errors, PlayCanvas `2.25.0` rendered non-black frame, HUD matches `__GAME_STATE__` (assertion 16) |
 
 **Total: 10/10** (independent browser agent trial covering all four
