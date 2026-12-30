@@ -242,3 +242,38 @@ test('obstacle pulse sector blocks catch ray (occlusion)', () => {
   assert.equal(s.lastJudgement.blockedByObstacle, true);
   assert.equal(s.players[1].catches, 0);
 });
+
+test('overload throw genuinely flies wide outside ring and off target angle', () => {
+  const normal = Sim.start(Sim.createGame({ seed: 42, durationSec: 60, humans: 4 }));
+  for (let i = 0; i < 30; i++) Sim.step(normal, [{ pressed: true }, {}, {}, {}]);
+  Sim.step(normal, [{ pressed: false }, {}, {}, {}]); // power 50, normal
+  const normalArrive = normal.ball.arriveTick;
+  while (normal.tick < Math.floor((normal.ball.launchTick + normalArrive) / 2)) {
+    Sim.step(normal, [{}, {}, {}, {}]);
+  }
+  const normalMidRadius = normal.ball.radius;
+  while (normal.tick < normalArrive) Sim.step(normal, [{}, {}, {}, {}]);
+  const normalEndAngleDiff = Math.abs(
+    Sim._internals.angleDiff(normal.ball.angle, Sim.snapshot(normal).players[normal.ball.target].angle),
+  );
+  assert.equal(normalMidRadius, normal.ringRadius);
+  assert.ok(normalEndAngleDiff <= 1, `normal pass should arrive on target, diff=${normalEndAngleDiff}`);
+
+  const over = Sim.start(Sim.createGame({ seed: 42, durationSec: 60, humans: 4 }));
+  for (let i = 0; i < 60; i++) Sim.step(over, [{ pressed: true }, {}, {}, {}]);
+  Sim.step(over, [{ pressed: false }, {}, {}, {}]); // power 100, overload
+  assert.equal(over.ball.overload, true);
+  const overArrive = over.ball.arriveTick;
+  while (over.tick < Math.floor((over.ball.launchTick + overArrive) / 2)) {
+    Sim.step(over, [{}, {}, {}, {}]);
+  }
+  const overMidRadius = over.ball.radius;
+  assert.ok(overMidRadius > over.ringRadius + 1.5, `overload mid-flight radius ${overMidRadius} should swing wide outside ${over.ringRadius}`);
+  while (over.tick < overArrive) Sim.step(over, [{}, {}, {}, {}]);
+  const overEndAngleDiff = Math.abs(
+    Sim._internals.angleDiff(over.ball.angle, Sim.snapshot(over).players[over.ball.target].angle),
+  );
+  assert.ok(over.ball.radius > over.ringRadius + 0.5, `overload arrival radius ${over.ball.radius} should stay wide`);
+  assert.ok(overEndAngleDiff >= 10000, `overload arrival angle diff ${overEndAngleDiff} should deviate >=10 deg`);
+});
+

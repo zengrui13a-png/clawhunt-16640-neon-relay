@@ -4,13 +4,15 @@ Complete development-task package: platform original requirement +
 self-proposed gameplay commitment, starter project, playable reference,
 executable verifier and agent trial rubric.
 
-> Status 2026-12-30 (browser-verified): vendor PlayCanvas v2.25.0 in
-> package (SHA-256 in `vendor/README.md`), Node unit tests 16/16,
-> 20-game stability 20/20 (throw=920, perfect=445, catch=458),
-> Playwright **16/16 PASS** in Chromium (SwiftShader), console.error=0,
-> pageerror=0, external requests=0, verify exit 0. Evidence in `logs/`
-> (metrics.json, playwright-report.json, playwright-output.log,
-> settlement.png, agent-trial.md, three-states.md).
+> Status 2026-12-30 (browser-verified & polished): vendor PlayCanvas v2.25.0
+> in package (SHA-256 in `vendor/README.md`, protected across OSes by
+> `.gitattributes`), Node unit tests 17/17 (incl. overload wide-flight
+> trajectory), 20-game stability 20/20 (throw=920, perfect=445, catch=458),
+> Playwright **16/16 PASS** in Chromium (SwiftShader, incl. non-black
+> rendered-frame pixel check), console.error=0, pageerror=0, external
+> requests=0, verify exit 0. Independent real-browser agent trial 10/10
+> (`catch`, `perfect`, `intercept`, `rescue` + pause/lock/restart, no
+> test hook). Evidence in `logs/`.
 
 ## Layout
 
@@ -22,8 +24,8 @@ executable verifier and agent trial rubric.
 - `starter/` — scene skeleton, gameplay wiring TODO, sim provided complete
 - `reference/` — playable game (sim.js + game.js)
 - `vendor/playcanvas.min.js` — bundled PlayCanvas Engine v2.25.0 (MIT, offline, SHA-256 verified), see `vendor/README.md`
-- `tests/sim.test.mjs` — Node unit tests (judgement incl. same-XZ different-layer miss + pulse occlusion, seed/grace/shrink/settlement)
-- `tests/playwright/` — 16-assertion suite (16/16 PASS in Chromium; human-input assertions run in `?bots=0` pure-human mode, zero-external network listener is a hard gate)
+- `tests/sim.test.mjs` — Node unit tests (17: judgement incl. same-XZ different-layer miss, pulse occlusion, overload wide-flight trajectory; seed/grace/shrink/settlement)
+- `tests/playwright/` — 16-assertion suite (16/16 PASS in Chromium; human-input assertions run in `?bots=0` pure-human mode, zero-external network listener and non-black pixel check are hard gates)
 - `DELIVERY.md` — delivery summary for the buyer
 - `tools/` — static server, verifier, three-state runner, 20-game stability
 - `agent_eval/` — agent trial plan + R1–R5 rubric
@@ -61,7 +63,7 @@ but it is not the promised/supported mode.)
 ## Verify
 
 ```
-npm test                                     # Node sim unit tests (16)
+npm test                                     # Node sim unit tests (17)
 npm run stability                            # 20 headless bot games -> logs/stability-metrics.json
 npm ci && npx playwright install --with-deps chromium
 npm run verify                               # target gate, see below
@@ -76,11 +78,11 @@ On a Linux machine without `sudo` (or on macOS/Windows), replace
 `npx playwright install chromium` and provide system libraries
 separately if the browser fails to launch.
 
-Verified 2026-12-30 in a clean `npm ci` environment (Node v24.22.1,
-Playwright 1.66.1 bundled Chromium, viewport 1280x720, SwiftShader
-flags in `playwright.config.ts`): `npm test` 16/16, stability 20/20,
-`npm run verify` **16/16 PASS, console.error = 0, pageerror = 0,
-external requests = 0, exit 0**.
+Verified 2026-12-30 in a clean `npm ci` environment (Windows/Linux
+`.gitattributes` LF protection, Playwright 1.66.1 bundled Chromium,
+viewport 1280x720, SwiftShader flags in `playwright.config.ts`):
+`npm test` 17/17, stability 20/20, `npm run verify` **16/16 PASS,
+console.error = 0, pageerror = 0, external requests = 0, exit 0**.
 
 ## Environment
 

@@ -45,3 +45,18 @@
   Clean `npm ci` + Playwright 16/16 PASS, three-state pattern PASS
   (starter FAIL / partial FAIL / reference PASS), settlement
   screenshot and browser agent trial (10/10) recorded in `logs/`.
+- 2026-12-30: Final polish round. Added `.gitattributes` (LF + binary
+  `vendor/**`) so Windows default `autocrlf=true` clones preserve exact
+  vendor SHA-256. Made overload throws visibly swing wide radially and
+  off-angle (`launchRadius`, +15° angle drift, +2.0/+1.2 radial swing;
+  synced to `starter/sim.js`, Node unit tests 17/17; non-overload
+  20-game stability bit-identical). Strengthened assertion 16 with an
+  in-memory non-black rendered-frame pixel check. Upgraded
+  `tools/agent-trial.mjs` to an independent 2-session real-browser
+  trial (real keys + read-only `__GAME_STATE__()`, no test hook)
+  covering all 4 judgement kinds (`catch`, `perfect`, `intercept`,
+  `rescue`) plus pause/lock/restart (`10/10`). Fixed cross-platform
+  path sanitization and directory filtering in `tools/verify.mjs`,
+  `tools/run-three-states.mjs`, `tools/stability.mjs`, `tools/serve.mjs`,
+  and `tools/file-url-check.mjs`; removed hardcoded sandbox fallback
+  and `#16636` strings from `tools/verify.mjs`.

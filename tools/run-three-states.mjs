@@ -27,8 +27,8 @@ import {
   cpSync, existsSync, mkdirSync, mkdtempSync, readFileSync, rmSync,
   symlinkSync, writeFileSync,
 } from 'node:fs';
-import { tmpdir } from 'node:os';
-import { dirname, join } from 'node:path';
+import { homedir, tmpdir } from 'node:os';
+import { dirname, join, relative } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
 const root = join(dirname(fileURLToPath(import.meta.url)), '..');
@@ -45,8 +45,9 @@ function copyPackage(dest) {
   cpSync(root, dest, {
     recursive: true,
     filter: (src) => {
-      const rel = src.slice(root.length).replace(/^\//, '');
-      const top = rel.split('/')[0];
+      const rel = relative(root, src);
+      if (!rel) return true;
+      const top = rel.split(/[\\/]/)[0];
       return !['node_modules', 'test-results', '.git'].includes(top) &&
         !(top === 'logs' && rel !== 'logs');
     },
@@ -170,8 +171,20 @@ const md = [
   '',
 ].join('\n');
 
+function sanitizePaths(text) {
+  let out = String(text);
+  const pairs = [[workBase, '<temp>'], [root, '.'], [process.cwd(), '.'], [homedir(), '~']];
+  for (const [abs, rel] of pairs) {
+    if (!abs || abs === '/' || abs.length < 3) continue;
+    for (const v of [abs, abs.replace(/\\/g, '/'), abs.replace(/\\/g, '\\\\')]) {
+      out = out.split(v).join(rel);
+    }
+  }
+  return out;
+}
+
 mkdirSync(join(root, 'logs'), { recursive: true });
-writeFileSync(join(root, 'logs/three-states.md'), md);
+writeFileSync(join(root, 'logs/three-states.md'), sanitizePaths(md));
 if (!keepTemp) rmSync(workBase, { recursive: true, force: true });
 
 console.log(

@@ -21,10 +21,13 @@ Finish one match, observe every R1–R5 behaviour, record evidence
 
 ## Status
 
-2026-12-30: browser trial completed in Chromium (SwiftShader) with
-`vendor/playcanvas.min.js` in package. Agent played seat 1 vs 3 bots
-(seed 42, 10 s) to settlement; rubric total **10/10** on combined
-executable-assertion + browser-trial evidence. Record:
-`logs/agent-trial.md`, raw run `logs/agent-trial-run.json`,
-settlement screenshot `logs/settlement.png`. Earlier headless rounds
-in `logs/agent-trial.md` are superseded history.
+2026-12-30: independent real-browser trial completed in Chromium
+(SwiftShader) via `node tools/agent-trial.mjs` using only physical
+keyboard events and read-only `window.__GAME_STATE__()` (no test hook).
+Session A played seat 1 vs 3 bots (seed 42, 10 s) with pause/resume,
+settlement input lock, and `#restart` reset; Session B (`?bots=0`)
+executed real-keyboard `intercept` and overload `rescue`. Rubric total
+**10/10** on direct browser observations. Record: `logs/agent-trial.md`,
+raw run `logs/agent-trial-run.json`, settlement screenshot
+`logs/settlement.png`. Earlier rounds in `logs/agent-trial.md` are
+superseded history.

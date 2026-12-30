@@ -787,5 +787,50 @@ test('16 HUD scores/timer/phase match __GAME_STATE__, engine v2.x', async ({ pag
     );
   }
   if (!(dom.canvasWidth > 0 && dom.canvasHeight > 0)) failures.push('canvas has zero size');
+  // Anti-cheat pixel sanity: confirm rendered frame is genuinely non-black/non-blank.
+  const shotBuf = await page.screenshot();
+  const dataUrl = `data:image/png;base64,${shotBuf.toString('base64')}`;
+  const shotStats = await page.evaluate(async (src) => {
+    const img = new Image();
+    await new Promise<void>((res, rej) => {
+      img.onload = () => res();
+      img.onerror = () => rej(new Error('failed to decode screenshot PNG'));
+      img.src = src;
+    });
+    const c = document.createElement('canvas');
+    c.width = img.width;
+    c.height = img.height;
+    const g = c.getContext('2d')!;
+    g.drawImage(img, 0, 0);
+    const d = g.getImageData(0, 0, c.width, c.height).data;
+    let sum = 0;
+    let bright = 0;
+    let n = 0;
+    const buckets = new Set<number>();
+    for (let i = 0; i < d.length; i += 16) {
+      const r = d[i];
+      const gr = d[i + 1];
+      const b = d[i + 2];
+      const l = (r + gr + b) / 3;
+      sum += l;
+      if (l > 40) bright += 1;
+      buckets.add(((r >> 5) << 6) | ((gr >> 5) << 3) | (b >> 5));
+      n += 1;
+    }
+    return {
+      width: img.width,
+      height: img.height,
+      meanLuma: +(sum / n).toFixed(2),
+      brightRatio: +(bright / n).toFixed(4),
+      rgbBuckets: buckets.size,
+    };
+  }, dataUrl);
+  testInfo.annotations.push({
+    type: 'screenshot-stats',
+    description: JSON.stringify(shotStats),
+  });
+  if (!(shotStats.meanLuma > 5 && shotStats.brightRatio > 0.05 && shotStats.rgbBuckets >= 4)) {
+    failures.push(`rendered frame appears blank/black: ${JSON.stringify(shotStats)}`);
+  }
   expect(failures, failures.join('\n')).toEqual([]);
 });

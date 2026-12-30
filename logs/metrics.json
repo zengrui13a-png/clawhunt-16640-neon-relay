@@ -1,7 +1,7 @@
 {
-  "generatedAt": "2026-12-30T02:07:58.970Z",
+  "generatedAt": "2026-12-30T02:32:26.513Z",
   "environment": {
-    "node": "v24.22.1",
+    "node": "v24.14.1",
     "playwright": "1.66.1",
     "viewport": "1280x720",
     "chromiumArgs": [
@@ -26,17 +26,17 @@
     {
       "name": "vendor vendor/playcanvas.min.js",
       "ok": true,
-      "detail": "sha256 15b1bfec99ac… matches baseline"
+      "detail": "sha256 15b1bfec99ac… matches v2.25.0"
     },
     {
       "name": "vendor vendor/PLAYCANVAS-LICENSE.txt",
       "ok": true,
-      "detail": "sha256 42fa51ddd556… matches baseline"
+      "detail": "sha256 42fa51ddd556… matches v2.25.0"
     },
     {
       "name": "node sim unit tests",
       "ok": true,
-      "detail": "16/16 pass, 0 fail"
+      "detail": "17/17 pass, 0 fail"
     },
     {
       "name": "playwright installed",
@@ -46,7 +46,7 @@
     {
       "name": "static server",
       "ok": true,
-      "detail": "http://127.0.0.1:37155"
+      "detail": "http://127.0.0.1:54610"
     },
     {
       "name": "playwright 16/16",
@@ -94,9 +94,9 @@
     }
   },
   "simTests": {
-    "pass": 16,
+    "pass": 17,
     "fail": 0,
-    "total": 16,
+    "total": 17,
     "exitCode": 0,
     "ok": true
   },

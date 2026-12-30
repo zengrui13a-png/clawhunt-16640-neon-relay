@@ -3,7 +3,7 @@
 // Runs the pure-logic sim (reference/sim.js, UMD) with bots filling all
 // 4 seats — no DOM, no PlayCanvas, no browser. This is sim-layer
 // stability evidence only; rendering/HUD/offline-request evidence comes
-// from the Playwright suite (pending vendor/playcanvas.min.js).
+// from the Playwright suite (PlayCanvas v2.25.0 bundled in vendor/).
 //
 // Duration choice: full 60 s matches (the default match length), not a
 // shortened 10 s equivalent. Headless 60 Hz stepping is cheap
@@ -34,7 +34,7 @@
 import { createRequire } from 'node:module';
 import { createHash } from 'node:crypto';
 import { mkdirSync, writeFileSync } from 'node:fs';
-import { dirname } from 'node:path';
+import { dirname, relative, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
 const require = createRequire(import.meta.url);
@@ -57,8 +57,9 @@ const durationSec = Number.isInteger(Number(args.duration)) && Number(args.durat
   ? Number(args.duration)
   : 60;
 const outPath = args.out
-  ? fileURLToPath(new URL(args.out, `file://${process.cwd()}/`))
+  ? resolve(process.cwd(), args.out)
   : fileURLToPath(new URL('../logs/stability-metrics.json', import.meta.url));
+const pkgRoot = fileURLToPath(new URL('..', import.meta.url));
 
 function deepFinite(value, path, bad) {
   if (typeof value === 'number') {
@@ -254,7 +255,7 @@ for (const g of games) {
 console.log(`seed42 replay identical: ${reproIdentical} (sha256 ${games[0].snapshotSha256.slice(0, 16)}…)`);
 console.log(`winner distribution: ${JSON.stringify(winnerDistribution)}`);
 console.log(`events total: ${JSON.stringify(totalEventCounts)}`);
-console.log(`metrics written: ${outPath}`);
+console.log(`metrics written: ${relative(pkgRoot, outPath).replace(/\\/g, '/')}`);
 console.log(`STABILITY ${failed.length === 0 ? 'PASS' : 'FAIL'}: ${games.length - failed.length}/${games.length} games, ${totalWallMs}ms wall`);
 
 if (failed.length) {

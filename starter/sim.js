@@ -265,6 +265,7 @@
       target: target,
       angle: playerAngle(state, thrower),
       radius: thrower.laneRadius,
+      launchRadius: thrower.laneRadius,
       height: thrower.height + 0.4,
       fromHeight: thrower.height + 0.4,
       toHeight: state.players[target].height + 0.4,
@@ -459,7 +460,12 @@
       var startAngle = state.ball.angle;
       if (state.tick === state.ball.launchTick + 1) state.ball._startAngle = startAngle;
       var fromAngle = state.ball._startAngle !== undefined ? state.ball._startAngle : startAngle;
-      state.ball.angle = normAngle(fromAngle + angleDiff(targetAngle, fromAngle) * t);
+      var wideAngle = state.ball.overload ? 15000 * t : 0;
+      state.ball.angle = normAngle(fromAngle + angleDiff(targetAngle, fromAngle) * t + wideAngle);
+      if (state.ball.overload) {
+        state.ball.radius = (state.ball.launchRadius || state.ringRadius) +
+          Math.sin(t * Math.PI) * 2.0 + 1.2 * t;
+      }
       state.ball.height = state.ball.fromHeight +
         (state.ball.toHeight - state.ball.fromHeight) * t +
         Math.sin(t * Math.PI) * (0.25 + state.ball.power / 400);

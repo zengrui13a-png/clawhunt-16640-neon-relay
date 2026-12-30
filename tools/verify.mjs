@@ -3,7 +3,7 @@
 // Gate = ALL of:
 //   1. required package files present (incl. the 16-assertion spec)
 //   2. vendor/playcanvas.min.js + vendor/PLAYCANVAS-LICENSE.txt present
-//      with the exact SHA-256 of the #16636 baseline copies
+//      with the exact SHA-256 of the official PlayCanvas Engine v2.25.0 (MIT) copies
 //   3. Node sim unit tests pass (tests/sim.test.mjs)
 //   4. Playwright suite passes 16/16 against the target
 //      (NEON_TARGET=reference default; starter/partial must FAIL)
@@ -17,7 +17,7 @@
 // output, or an honest error object), playwright-output.log, metrics.json.
 import { spawn, spawnSync } from 'node:child_process';
 import { createHash } from 'node:crypto';
-import { existsSync, mkdirSync, readdirSync, readFileSync, writeFileSync } from 'node:fs';
+import { existsSync, mkdirSync, readFileSync, realpathSync, writeFileSync } from 'node:fs';
 import { createServer } from 'node:net';
 import { homedir } from 'node:os';
 import { dirname, join } from 'node:path';
@@ -90,8 +90,8 @@ for (const [file, expected] of Object.entries(VENDOR_SHA256)) {
     check(
       `vendor ${file}`,
       false,
-      'MISSING — copy PlayCanvas Engine v2.25.0 (MIT) verbatim from the ' +
-        '#16636 baseline (see vendor/README.md); engine assertions 15/16 ' +
+      'MISSING — place PlayCanvas Engine v2.25.0 (MIT) official release ' +
+        'in vendor/ (see vendor/README.md); engine assertions 15/16 ' +
         'cannot pass without it',
     );
   } else {
@@ -100,7 +100,7 @@ for (const [file, expected] of Object.entries(VENDOR_SHA256)) {
     check(
       `vendor ${file}`,
       sha256 === expected,
-      sha256 === expected ? `sha256 ${sha256.slice(0, 12)}… matches baseline` : `sha256 ${sha256} != expected ${expected}`,
+      sha256 === expected ? `sha256 ${sha256.slice(0, 12)}… matches v2.25.0` : `sha256 ${sha256} != expected ${expected}`,
     );
   }
 }
@@ -210,28 +210,8 @@ if (!pwInstalled) {
   check('playwright installed', true, `@playwright/test ${pwVersion || '(version unknown)'}`);
   const port = Number(process.env.PORT) || (await freePort());
   const baseURL = process.env.NEON_BASE_URL || `http://127.0.0.1:${port}`;
-  // Browser: explicit env wins; otherwise Playwright's bundled Chromium.
-  // Some sandboxes block browser downloads and provide a system Chromium;
-  // only fall back to it when no bundled browser cache exists.
-  let executable = process.env.PLAYWRIGHT_CHROMIUM_EXECUTABLE_PATH || null;
-  if (!executable) {
-    const cacheDir = join(
-      process.env.PLAYWRIGHT_BROWSERS_PATH ||
-        join(process.env.HOME || '', '.cache/ms-playwright'),
-    );
-    let bundled = false;
-    try {
-      bundled = readdirSync(cacheDir).some(
-        (d) =>
-          d.startsWith('chromium') &&
-          (existsSync(join(cacheDir, d, 'chrome-linux/chrome')) ||
-            existsSync(join(cacheDir, d, 'chrome-linux64/chrome')) ||
-            existsSync(join(cacheDir, d, 'chrome-headless-shell-linux64/chrome-headless-shell'))),
-      );
-    } catch { /* no browser cache */ }
-    const sandboxChrome = '/opt/hatch/bin/hatch-chromium-sandbox';
-    if (!bundled && existsSync(sandboxChrome)) executable = sandboxChrome;
-  }
+  // Browser: explicit env override wins; otherwise Playwright's bundled Chromium.
+  const executable = process.env.PLAYWRIGHT_CHROMIUM_EXECUTABLE_PATH || null;
   playwright.browserExecutable = executable;
 
   const server = spawn(process.execPath, ['tools/serve.mjs'], {
@@ -358,13 +338,37 @@ const metrics = {
   playwright,
 };
 // Evidence files must not leak this machine's absolute paths (the raw
-// Playwright JSON report embeds cwd/configFile/rootDir/outputDir).
-// Rewrite the package root and cwd to '.' and the home dir to '~'
-// before anything is written to logs/.
+// Playwright JSON report embeds argv/cwd/configFile/rootDir/outputDir).
+// Rewrite repo root, cwd, home dir, and Node executable across raw,
+// forward-slash, and JSON-escaped double-backslash forms on all OSes.
+function safeRealpath(p) {
+  try { return realpathSync(p); } catch { return null; }
+}
 function sanitizePaths(text) {
+  const replacements = [];
+  const add = (abs, rel) => {
+    if (!abs || abs === '/' || abs.length < 3) return;
+    const fwd = abs.replace(/\\/g, '/');
+    const esc = abs.replace(/\\/g, '\\\\');
+    for (const v of [abs, fwd, esc]) {
+      if (v && v !== '/' && !replacements.some(([k]) => k === v)) {
+        replacements.push([v, rel]);
+      }
+    }
+  };
+  for (const p of [root, safeRealpath(root), process.cwd(), safeRealpath(process.cwd())]) {
+    add(p, '.');
+  }
+  for (const p of [homedir(), safeRealpath(homedir())]) {
+    add(p, '~');
+  }
+  for (const p of [process.execPath, safeRealpath(process.execPath)]) {
+    add(p, 'node');
+  }
+  replacements.sort((a, b) => b[0].length - a[0].length);
   let out = String(text);
-  for (const [abs, rel] of [[root, '.'], [process.cwd(), '.'], [homedir(), '~']]) {
-    if (abs && abs !== '/') out = out.split(abs).join(rel);
+  for (const [abs, rel] of replacements) {
+    out = out.split(abs).join(rel);
   }
   return out;
 }

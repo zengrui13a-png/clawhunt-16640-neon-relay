@@ -12,7 +12,7 @@ Status: browser-verified delivery package (2026-12-30).
 ```
 npm ci && npx playwright install --with-deps chromium
 npm run verify        # gate: 16/16 PASS, zero external/console/page errors, exit 0
-npm test              # Node sim unit tests, 16/16
+npm test              # Node sim unit tests, 17/17
 npm run stability     # 20 headless bot games, 20/20
 npm run three-states  # starter FAIL / partial FAIL / reference PASS
 npm start             # play: http://127.0.0.1:4173/reference/
@@ -31,7 +31,7 @@ macOS/Windows) use `npx playwright install chromium` instead of
 |---|---|---|
 | Complete task: original requirement, starter, runtime, reference | `requirements.md` §1 (verbatim) + §2 commitment, `starter/`, `reference/`, this file | Present; vendor in package, rendering verified |
 | Reference runs in stated environment, playable, verifiable | `npm start` (local HTTP, zero external), `SIM-API.md`, `window.__GAME_STATE__` | Verified in Chromium: playable to settlement, `logs/settlement.png` |
-| Executable tests and/or agent trial rubric (both preferred) | `tests/sim.test.mjs` (16/16), `tools/stability.mjs` (20/20), Playwright 16 assertions **16/16 PASS**, `agent_eval/trial-plan.md` R1–R5 + `logs/agent-trial.md` | Done; evidence in `logs/` |
+| Executable tests and/or agent trial rubric (both preferred) | `tests/sim.test.mjs` (17/17), `tools/stability.mjs` (20/20), Playwright 16 assertions **16/16 PASS** (incl. pixel check), `agent_eval/trial-plan.md` R1–R5 + independent browser `logs/agent-trial.md` (10/10) | Done; evidence in `logs/` |
 | Each acceptance item maps to original requirement with pass bar | `requirements.md` §3 R1–R5 map, §4 assertion table | Done |
 | Provenance + licence (AI training/eval, rewrite, redistribution) | `LICENSES.md` | Done; vendor licence + SHA-256 in package |
 | Bonus: design changelog / AI trajectory / trial feedback | `DESIGN-CHANGELOG.md`, `AI-DEVELOPMENT-LOG.md`, `TRIAL-FEEDBACK.md` | Updated with real rounds |
@@ -39,19 +39,21 @@ macOS/Windows) use `npx playwright install chromium` instead of
 ## Done
 
 Requirements + R1–R5 + 16-assertion map; sim (true-3D layered ray
-judgement, pulse occlusion, 50 ms grace, bots fill 4 as an additional
-single-player/automated-acceptance mechanism, `?bots=0` pure human,
-shrink elimination); starter/reference complete flow; vendor
-PlayCanvas v2.25.0 in package (SHA-256 verified, no CDN); Node tests
-16/16; 20-game stability 20/20 (throw=920, perfect=445, catch=458,
-seed-42 replay identical); Playwright 16/16 PASS in clean `npm ci`
-Chromium run (console.error=0, pageerror=0, external=0, exit 0);
-settlement screenshot; browser agent trial 10/10
-(`logs/agent-trial.md`); three-state discrimination
-(`logs/three-states.md`: starter 0/16 FAIL, partial — reference with
-the 50 ms grace window and shrink elimination deliberately broken —
-14/16, failing exactly assertions 07 and 11, gate FAIL; reference
-16/16 PASS).
+judgement, pulse occlusion, overload wide-flight trajectory, 50 ms
+grace, bots fill 4 as an additional single-player/automated-acceptance
+mechanism, `?bots=0` pure human, shrink elimination); starter/reference
+complete flow; `.gitattributes` preserves LF/binary vendor hashes on
+Windows/Linux; vendor PlayCanvas v2.25.0 in package (SHA-256 verified,
+no CDN); Node tests 17/17; 20-game stability 20/20 (throw=920,
+perfect=445, catch=458, seed-42 replay identical); Playwright 16/16
+PASS in clean `npm ci` Chromium run (incl. non-black rendered frame
+pixel check, console.error=0, pageerror=0, external=0, exit 0);
+settlement screenshot; independent real-browser agent trial 10/10
+(`logs/agent-trial.md`, all 4 judgement kinds + pause/lock/restart,
+no test hook); three-state discrimination (`logs/three-states.md`:
+starter 0/16 FAIL, partial — reference with the 50 ms grace window
+and shrink elimination deliberately broken — 14/16, failing exactly
+assertions 07 and 11, gate FAIL; reference 16/16 PASS).
 
 ## Revision scope and exclusions
 

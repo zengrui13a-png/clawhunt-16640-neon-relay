@@ -1,11 +1,14 @@
 {
+  "generatedAt": "2026-12-30T02:31:42.406Z",
+  "method": "real Chromium browser + physical keyboard events + read-only __GAME_STATE__ (no test hook)",
+  "engineVersion": "2.25.0",
   "phase": "settlement",
-  "winner": 1,
+  "winner": 2,
   "scores": [
     0,
     5,
-    2,
-    4
+    7,
+    1
   ],
   "bots": [
     false,
@@ -15,19 +18,148 @@
   ],
   "judgements": [
     "catch",
-    "perfect"
+    "intercept",
+    "perfect",
+    "rescue"
   ],
   "events": [
-    "start",
-    "throw",
     "catch",
-    "perfect",
     "eliminate",
+    "intercept",
+    "perfect",
     "pulse",
-    "settlement"
+    "rescue",
+    "settlement",
+    "start",
+    "throw"
   ],
-  "engineVersion": "2.25.0",
+  "sessionA_mainMatch": {
+    "url": "/reference/?seed=42&duration=10&players=4&humans=1",
+    "phase": "settlement",
+    "winner": 2,
+    "scores": [
+      0,
+      5,
+      7,
+      1
+    ],
+    "bots": [
+      false,
+      true,
+      true,
+      true
+    ],
+    "judgements": [
+      "catch",
+      "perfect"
+    ],
+    "events": [
+      "catch",
+      "eliminate",
+      "perfect",
+      "pulse",
+      "settlement",
+      "start",
+      "throw"
+    ],
+    "pauseCheck": {
+      "ok": true,
+      "pausedTick": 93,
+      "after250msTick": 93
+    },
+    "inputLocked": true,
+    "restartOk": true,
+    "engineVersion": "2.25.0",
+    "external": [],
+    "consoleErrors": [],
+    "pageErrors": []
+  },
+  "sessionB_pureHumanMechanics": {
+    "url": "/reference/?seed=42&duration=180&players=4&bots=0",
+    "bots": [
+      false,
+      false,
+      false,
+      false
+    ],
+    "judgements": [
+      "intercept",
+      "rescue"
+    ],
+    "events": [
+      "intercept",
+      "rescue",
+      "start",
+      "throw"
+    ],
+    "interceptDetail": {
+      "player": 3,
+      "dtTicks": 0,
+      "closestApproach": 0.4,
+      "playerLayer": 1,
+      "targetLayer": 1
+    },
+    "rescueDetail": {
+      "player": 1,
+      "dtTicks": -7,
+      "overload": true,
+      "closestApproach": 0.4997
+    },
+    "attemptLog": [
+      {
+        "goal": "intercept",
+        "launched": {
+          "flying": true,
+          "overload": false,
+          "power": 17,
+          "target": 1,
+          "tick": 20,
+          "arriveTick": 65
+        },
+        "lastJudgement": {
+          "player": 3,
+          "kind": "intercept",
+          "dtTicks": 0,
+          "closestApproach": 0.4,
+          "blocked": false,
+          "overload": false
+        }
+      },
+      {
+        "goal": "rescue",
+        "holder": 3,
+        "rescuer": 1,
+        "launched": {
+          "flying": true,
+          "overload": true,
+          "power": 100,
+          "target": 0,
+          "tick": 145,
+          "arriveTick": 162
+        },
+        "lastJudgement": {
+          "player": 1,
+          "kind": "rescue",
+          "dtTicks": -7,
+          "closestApproach": 0.5,
+          "blocked": false,
+          "overload": true
+        }
+      }
+    ],
+    "scores": [
+      0,
+      2,
+      0,
+      3
+    ],
+    "engineVersion": "2.25.0",
+    "external": [],
+    "consoleErrors": [],
+    "pageErrors": []
+  },
   "external": [],
   "consoleErrors": [],
-  "pageErrors": []
+  "pageErrors": [],
+  "pass": true
 }

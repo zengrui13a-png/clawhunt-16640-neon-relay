@@ -45,3 +45,11 @@
   (starter FAIL / partial FAIL / reference PASS,
   `logs/three-states.md`), browser agent trial 10/10 and settlement
   screenshot in `logs/`.
+- 2026-12-30: Final polish round (Windows cold-clone audit). Added
+  `.gitattributes`, real overload wide-flight trajectory (17/17 unit
+  tests), assertion-16 non-black pixel check, cross-platform path
+  sanitization & `run-three-states` filter fix, removed hardcoded
+  sandbox path & `#16636` refs from `tools/verify.mjs`, and upgraded
+  `tools/agent-trial.mjs` to a self-contained 2-session real-browser
+  trial (10/10 directly observing `catch`/`perfect`/`intercept`/`rescue`
+  + pause/lock/restart, no test hook). All evidence regenerated.
