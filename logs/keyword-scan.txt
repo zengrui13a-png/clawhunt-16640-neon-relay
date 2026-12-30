@@ -1,0 +1,8 @@
+keyword scan 2026-12-30 (excluding vendor/playcanvas.min.js binary, node_modules, logs)
+./requirements.md:26:《Neon Relay 光轨接力》2–4 人同屏，与 #16636 机制完全不同（不是换皮）。
+./DESIGN-CHANGELOG.md:5:  ring/disc arena — deliberately a different mechanism from #16636
+./DESIGN-CHANGELOG.md:11:- 2026-12-30: Skeleton round. Cloned #16636 no-build shape (pure JS,
+./AI-DEVELOPMENT-LOG.md:10:  engineering skeleton cloned from #16636 baseline shape; requirements
+--- CDN scan
+no CDN references
+Remaining 16636 mentions are provenance/differentiation statements in docs only; zero in code/DOM/CSS/test names.

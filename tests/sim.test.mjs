@@ -1,0 +1,244 @@
+import { test } from 'node:test';
+import assert from 'node:assert/strict';
+import { createRequire } from 'node:module';
+
+const require = createRequire(import.meta.url);
+const Sim = require('../reference/sim.js');
+
+function runTicks(state, ticks, inputFn) {
+  for (let i = 0; i < ticks; i++) {
+    const inputs = state.players.map((p) =>
+      inputFn ? inputFn(state, p.id) : (p.bot ? Sim.botInput(state, p.id) : { pressed: false }));
+    Sim.step(state, inputs);
+  }
+  return state;
+}
+
+test('ray-sphere sweep: hit, miss, inside, maxDistance', () => {
+  const hit = Sim.raySphereSweep({ x: 0, y: 0, z: 0 }, { x: 1, y: 0, z: 0 }, { x: 5, y: 0, z: 0 }, 1, 30);
+  assert.equal(hit.hit, true);
+  assert.ok(Math.abs(hit.distance - 4) < 1e-9);
+  assert.ok(hit.closestApproach < 1e-9);
+
+  const miss = Sim.raySphereSweep({ x: 0, y: 0, z: 0 }, { x: 1, y: 0, z: 0 }, { x: 5, y: 3, z: 0 }, 1, 30);
+  assert.equal(miss.hit, false);
+  assert.ok(Math.abs(miss.closestApproach - 3) < 1e-9);
+
+  const inside = Sim.raySphereSweep({ x: 5, y: 0, z: 0 }, { x: 1, y: 0, z: 0 }, { x: 5, y: 0, z: 0 }, 2, 30);
+  assert.equal(inside.hit, true);
+  assert.ok(Math.abs(inside.distance - 2) < 1e-9);
+
+  const tooFar = Sim.raySphereSweep({ x: 0, y: 0, z: 0 }, { x: 1, y: 0, z: 0 }, { x: 50, y: 0, z: 0 }, 1, 30);
+  assert.equal(tooFar.hit, false);
+
+  const degenerate = Sim.raySphereSweep({ x: 0, y: 0, z: 0 }, { x: 0, y: 0, z: 0 }, { x: 5, y: 0, z: 0 }, 1, 30);
+  assert.equal(degenerate.hit, false);
+});
+
+test('seed reproducibility: same seed + bot inputs => identical snapshot', () => {
+  const a = Sim.start(Sim.createGame({ seed: 42, durationSec: 10, humans: 0 }));
+  const b = Sim.start(Sim.createGame({ seed: 42, durationSec: 10, humans: 0 }));
+  runTicks(a, 600);
+  runTicks(b, 600);
+  assert.deepEqual(Sim.snapshot(a), Sim.snapshot(b));
+  assert.equal(a.phase, 'settlement');
+});
+
+test('different seed diverges (pulse/speed schedule)', () => {
+  const a = Sim.start(Sim.createGame({ seed: 42, durationSec: 30, humans: 0 }));
+  const b = Sim.start(Sim.createGame({ seed: 43, durationSec: 30, humans: 0 }));
+  runTicks(a, 1800);
+  runTicks(b, 1800);
+  assert.notDeepEqual(
+    a.events.filter((e) => e.type === 'pulse' || e.type === 'speed'),
+    b.events.filter((e) => e.type === 'pulse' || e.type === 'speed'));
+});
+
+test('charge and throw: holder releases, ball flies to next alive player', () => {
+  const s = Sim.start(Sim.createGame({ seed: 42, durationSec: 60, humans: 4 }));
+  assert.equal(s.ball.holder, 0);
+  Sim.step(s, [{ pressed: true }, {}, {}, {}]); // charge start
+  runTicks(s, 30, () => ({ pressed: false })); // note: player0 released on first of these
+  // The release above threw immediately; redo deterministically:
+  const s2 = Sim.start(Sim.createGame({ seed: 42, durationSec: 60, humans: 4 }));
+  for (let i = 0; i < 30; i++) Sim.step(s2, [{ pressed: true }, {}, {}, {}]);
+  Sim.step(s2, [{ pressed: false }, {}, {}, {}]); // release at ~50 power
+  assert.equal(s2.ball.flying, true);
+  assert.equal(s2.ball.from, 0);
+  assert.equal(s2.ball.target, 1);
+  assert.ok(s2.ball.power >= 40 && s2.ball.power <= 60);
+  assert.equal(s2.ball.overload, false);
+});
+
+test('overload throw flies wide and can be rescued', () => {
+  const s = Sim.start(Sim.createGame({ seed: 42, durationSec: 60, humans: 4 }));
+  for (let i = 0; i < 60; i++) Sim.step(s, [{ pressed: true }, {}, {}, {}]);
+  Sim.step(s, [{ pressed: false }, {}, {}, {}]); // power 100 => overload
+  assert.equal(s.ball.overload, true);
+  // Player 2 rescues near arrival.
+  while (s.tick < s.ball.arriveTick - 1) Sim.step(s, [{}, {}, {}, {}]);
+  Sim.step(s, [{}, {}, { pressed: true }, {}]);
+  runTicks(s, 10, () => ({ pressed: false }));
+  assert.equal(s.ball.holder, 2);
+  assert.ok(s.players[2].rescues >= 1);
+  assert.ok(s.players[2].score > 0);
+  assert.equal(s.lastJudgement.kind, 'rescue');
+});
+
+test('catch window boundary: press at arrival catches, late press drops', () => {
+  function scenario(pressOffset) {
+    const s = Sim.start(Sim.createGame({ seed: 42, durationSec: 60, humans: 4 }));
+    for (let i = 0; i < 30; i++) Sim.step(s, [{ pressed: true }, {}, {}, {}]);
+    Sim.step(s, [{ pressed: false }, {}, {}, {}]);
+    const arrive = s.ball.arriveTick;
+    while (s.tick < arrive + pressOffset) Sim.step(s, [{}, {}, {}, {}]);
+    Sim.step(s, [{}, { pressed: true }, {}, {}]);
+    runTicks(s, 40, () => ({ pressed: false }));
+    return s;
+  }
+  const caught = scenario(0);
+  assert.equal(caught.ball.holder, 1);
+  assert.ok(caught.players[1].catches + caught.players[1].intercepts >= 0);
+  assert.ok(['catch', 'perfect'].includes(caught.lastJudgement.kind));
+
+  const late = scenario(30); // beyond catch+drop deadline
+  assert.notEqual(late.ball.holder, 1);
+  assert.ok(late.events.some((e) => e.type === 'drop'));
+});
+
+test('same-press grace: attempts within 50ms resolve together', () => {
+  const s = Sim.start(Sim.createGame({ seed: 42, durationSec: 60, humans: 4 }));
+  for (let i = 0; i < 30; i++) Sim.step(s, [{ pressed: true }, {}, {}, {}]);
+  Sim.step(s, [{ pressed: false }, {}, {}, {}]);
+  while (s.tick < s.ball.arriveTick - 1) Sim.step(s, [{}, {}, {}, {}]);
+  Sim.step(s, [{}, { pressed: true }, {}, {}]); // target attempts
+  Sim.step(s, [{}, {}, { pressed: true }, {}]); // interceptor 1 tick later, inside grace
+  runTicks(s, 10, () => ({ pressed: false }));
+  assert.ok(s.lastJudgement);
+  assert.ok(Array.isArray(s.lastJudgement.tiedPlayers));
+  assert.ok(s.ball.holder !== null);
+});
+
+test('held latch: repeat presses do not retrigger charge', () => {
+  const s = Sim.start(Sim.createGame({ seed: 42, durationSec: 60, humans: 4 }));
+  for (let i = 0; i < 10; i++) Sim.step(s, [{ pressed: true }, {}, {}, {}]);
+  const chargeStart = s.players[0].chargeStartTick;
+  for (let i = 0; i < 10; i++) Sim.step(s, [{ pressed: true }, {}, {}, {}]);
+  assert.equal(s.players[0].chargeStartTick, chargeStart);
+});
+
+test('pause freezes tick; settlement locks input; restart clears scores', () => {
+  const s = Sim.start(Sim.createGame({ seed: 42, durationSec: 3, humans: 0 }));
+  runTicks(s, 60);
+  Sim.pause(s);
+  const tickAtPause = s.tick;
+  runTicks(s, 60);
+  assert.equal(s.tick, tickAtPause);
+  Sim.resume(s);
+  runTicks(s, 300);
+  assert.equal(s.phase, 'settlement');
+  const scores = s.players.map((p) => p.score);
+  runTicks(s, 60, () => ({ pressed: true }));
+  assert.deepEqual(s.players.map((p) => p.score), scores);
+  Sim.restart(s, 42);
+  assert.equal(s.phase, 'playing');
+  assert.equal(s.tick, 0);
+  assert.ok(s.players.every((p) => p.score === 0));
+});
+
+test('shrink elimination at 50% and 75% with 4 players', () => {
+  const s = Sim.start(Sim.createGame({ seed: 42, durationSec: 10, humans: 0 }));
+  runTicks(s, 600);
+  const elims = s.events.filter((e) => e.type === 'eliminate');
+  assert.equal(elims.length, 2);
+  assert.equal(s.players.filter((p) => p.alive).length, 2);
+  assert.equal(s.ringRadius, 6);
+});
+
+test('bots fill seats and a bot-only match settles with a winner or tie', () => {
+  const s = Sim.start(Sim.createGame({ seed: 7, durationSec: 10, humans: 1, players: 4 }));
+  assert.deepEqual(s.players.map((p) => p.bot), [false, true, true, true]);
+  runTicks(s, 600, (state, id) => Sim.botInput(state, id));
+  assert.equal(s.phase, 'settlement');
+  assert.ok(s.winner === null || (s.winner >= 0 && s.winner < 4));
+  const totalCatches = s.players.reduce((n, p) => n + p.catches + p.intercepts + p.rescues, 0);
+  assert.ok(totalCatches > 0, 'bots should complete at least one catch');
+});
+
+test('snapshot is JSON-serializable and frozen', () => {
+  const s = Sim.start(Sim.createGame({ seed: 42, durationSec: 10, humans: 0 }));
+  runTicks(s, 120);
+  const snap = Sim.snapshot(s);
+  assert.deepEqual(JSON.parse(JSON.stringify(snap)), snap);
+  assert.ok(Object.isFrozen(snap));
+  assert.ok(Object.isFrozen(snap.players));
+  assert.throws(() => { snap.tick = 999; }, TypeError);
+});
+
+test('config clamping and fallback', () => {
+  const s = Sim.createGame({ seed: -1, durationSec: 9999, players: 9, humans: 9 });
+  assert.equal(s.config.seed, 4294967295);
+  assert.equal(s.config.durationSec, 600);
+  assert.equal(s.config.players, 4);
+  assert.equal(s.config.humans, 4);
+  const bad = Sim.createGame({ seed: 'x', durationSec: 1.5, players: 'y' });
+  assert.equal(bad.config.seed, 42);
+  assert.equal(bad.config.durationSec, 60);
+  assert.equal(bad.config.players, 4);
+});
+
+test('bot relay does not deadlock after a catch (held latch release)', () => {
+  const state = Sim.createGame({ seed: 42, durationSec: 60, players: 4, humans: 0 });
+  Sim.start(state);
+  for (let i = 0; i < 3600 && state.phase === 'playing'; i++) {
+    Sim.step(state, state.players.map((p) => Sim.botInput(state, p.id)));
+  }
+  const throws = state.events.filter((e) => e.type === 'throw').length;
+  assert.ok(throws >= 10, `expected sustained relay, got ${throws} throws in events window`);
+  assert.equal(state.phase, 'settlement');
+});
+
+test('true 3D ray: same XZ, different layer misses; same layer hits', () => {
+  // Horizontal ray at layer-0 height toward a ball centre directly above
+  // the same XZ point but 2.4 units higher: closest approach is the Y gap.
+  const miss = Sim.raySphereSweep({ x: 0, y: 0.8, z: 0 }, { x: 1, y: 0, z: 0 },
+    { x: 5, y: 3.2, z: 0 }, 1.6, 30);
+  assert.equal(miss.hit, false);
+  assert.ok(Math.abs(miss.closestApproach - 2.4) < 1e-9);
+  const hit = Sim.raySphereSweep({ x: 0, y: 0.8, z: 0 }, { x: 1, y: 0, z: 0 },
+    { x: 5, y: 1.2, z: 0 }, 1.6, 30);
+  assert.equal(hit.hit, true);
+  // In-game: raise the flying ball far above the target layer at arrival;
+  // the target press must judge miss despite perfect timing/XZ.
+  const s = Sim.start(Sim.createGame({ seed: 42, durationSec: 60, humans: 4 }));
+  for (let i = 0; i < 30; i++) Sim.step(s, [{ pressed: true }, {}, {}, {}]);
+  Sim.step(s, [{ pressed: false }, {}, {}, {}]);
+  while (s.tick < s.ball.arriveTick - 1) Sim.step(s, [{}, {}, {}, {}]);
+  s.ball.fromHeight += 3; s.ball.toHeight += 3; // ball now 3 units above layer
+  Sim.step(s, [{}, { pressed: true }, {}, {}]);
+  runTicks(s, 10, () => ({ pressed: false }));
+  assert.equal(s.lastJudgement.kind, 'miss');
+  assert.equal(s.lastJudgement.playerLayer, 1);
+  assert.equal(s.lastJudgement.targetLayer, 1);
+  assert.equal(s.lastJudgement.blockedByObstacle, false);
+  assert.ok(s.lastJudgement.closestApproach > 1.6);
+  assert.ok(s.lastJudgement.rayOrigin && s.lastJudgement.rayDirection &&
+    s.lastJudgement.rayEnd);
+  assert.equal(s.lastJudgement.rayDirection.y, 0);
+});
+
+test('obstacle pulse sector blocks catch ray (occlusion)', () => {
+  const s = Sim.start(Sim.createGame({ seed: 42, durationSec: 60, humans: 4 }));
+  for (let i = 0; i < 30; i++) Sim.step(s, [{ pressed: true }, {}, {}, {}]);
+  Sim.step(s, [{ pressed: false }, {}, {}, {}]);
+  while (s.tick < s.ball.arriveTick - 1) Sim.step(s, [{}, {}, {}, {}]);
+  // Activate pulse sector centred on the target seat.
+  const snap = Sim.snapshot(s);
+  s.pulse.activeAngle = snap.players[1].angle;
+  s.pulse.activeUntilTick = s.tick + 30;
+  Sim.step(s, [{}, { pressed: true }, {}, {}]);
+  runTicks(s, 10, () => ({ pressed: false }));
+  assert.equal(s.lastJudgement.kind, 'miss');
+  assert.equal(s.lastJudgement.blockedByObstacle, true);
+  assert.equal(s.players[1].catches, 0);
+});

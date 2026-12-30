@@ -1,0 +1,29 @@
+# Agent trial plan — Neon Relay
+
+## Setup
+Serve locally (`npm start`), open
+`http://127.0.0.1:4173/reference/?seed=42&duration=60&players=4&humans=1`.
+Bots fill seats 2–4. Human/agent plays seat 1 with key `A` (hold = charge,
+release = pass; press while ball flies = catch/intercept/rescue).
+
+## Goal
+Finish one match, observe every R1–R5 behaviour, record evidence
+(screenshots, `__GAME_STATE__` snapshots, judgement details).
+
+## Rubric (0/1/2 per row, pass = 10/10)
+| ID | Observe | 2 points | 1 point | 0 |
+|----|---------|----------|---------|---|
+| R1 | Charge/pass, catch, perfect intercept, overload rescue | All four occur, judgement detail exposed | Some occur | None / wrong target |
+| R2 | Seed replay, same-press grace, no cross-talk | Identical replay, grace grouping correct | Partial | Non-deterministic |
+| R3 | Pulse, speed change, combo, shrink elimination | All occur, ring 10→8→6 | Some occur | Absent |
+| R4 | Bots fill to 4, pause, settlement, restart | All work, input locked at settlement | Partial | Broken state machine |
+| R5 | Offline, HUD = state | 0 external, 0 errors, HUD matches | Minor mismatch | External calls / errors |
+
+## Status
+
+2026-12-30: headless sim-layer trial has run (`logs/agent-trial.md`);
+bot-rally deadlock was found, fixed, and evidence re-collected
+(sustained rally, 20/20 stability). R5 browser row remains 0/2
+unmeasured. The browser trial above remains to be executed by the
+reviewer once `vendor/playcanvas.min.js` is placed; its record
+supersedes the headless scores.

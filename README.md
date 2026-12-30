@@ -1,0 +1,88 @@
+# Neon Relay — PlayCanvas party game task package
+
+Complete development-task package: platform original requirement +
+self-proposed gameplay commitment, starter project, playable reference,
+executable verifier and agent trial rubric.
+
+> Status 2026-12-30 (browser-verified): vendor PlayCanvas v2.25.0 in
+> package (SHA-256 in `vendor/README.md`), Node unit tests 16/16,
+> 20-game stability 20/20 (throw=920, perfect=445, catch=458),
+> Playwright **16/16 PASS** in Chromium (SwiftShader), console.error=0,
+> pageerror=0, external requests=0, verify exit 0. Evidence in `logs/`
+> (metrics.json, playwright-report.json, playwright-output.log,
+> settlement.png, agent-trial.md, three-states.md).
+
+## Layout
+
+- `requirements.md` — platform original (verbatim) + commitment + R1–R5 map + 16 assertions
+- `SIM-API.md` — frozen pure-simulation API (UMD, browser + Node)
+- `DESIGN-CHANGELOG.md` — design revision record (platform bonus)
+- `AI-DEVELOPMENT-LOG.md` — AI development trajectory (platform bonus)
+- `TRIAL-FEEDBACK.md` — playtest/trial feedback with resulting fixes (platform bonus)
+- `starter/` — scene skeleton, gameplay wiring TODO, sim provided complete
+- `reference/` — playable game (sim.js + game.js)
+- `vendor/playcanvas.min.js` — bundled PlayCanvas Engine v2.25.0 (MIT, offline, SHA-256 verified), see `vendor/README.md`
+- `tests/sim.test.mjs` — Node unit tests (judgement incl. same-XZ different-layer miss + pulse occlusion, seed/grace/shrink/settlement)
+- `tests/playwright/` — 16-assertion suite (16/16 PASS in Chromium; human-input assertions run in `?bots=0` pure-human mode, zero-external network listener is a hard gate)
+- `DELIVERY.md` — delivery summary for the buyer
+- `tools/` — static server, verifier, three-state runner, 20-game stability
+- `agent_eval/` — agent trial plan + R1–R5 rubric
+- `logs/` — verification evidence (see `logs/README.md` for what exists)
+
+## Play
+
+```
+npm start            # http://127.0.0.1:4173/reference/
+```
+
+Keys: P1 `A`, P2 `L`, P3 `V`, P4 `N` (`e.code` physical keys); or tap
+the 4 touch zones. Hold to charge, release to pass to the next alive
+player; press while the ball flies to catch / perfect-intercept /
+rescue an overload throw (charge ≥ 90 flies wide). `P` pause, `R`
+restart from settlement. Bots fill empty seats to 4 by default
+(`?humans=1&players=4`); `?bots=0` is pure human input for all seats.
+Seats sit on deck layers 0/1/2/1; the catch ray is cast at the
+attempter's layer height, and an active obstacle-pulse sector blocks
+catch rays from inside the sector. Obstacle pulses clear the holder's combo, the
+ring changes speed, and at 50%/75% of match time the ring shrinks
+10→8→6 eliminating the lowest scorer each stage.
+URL params: `?seed=42&duration=60&players=4&humans=1`.
+
+Offline commitment: **local HTTP server, zero external requests** —
+serve with `npm start` and the game makes no network calls beyond the
+local static files (Playwright assertion 15 hard-fails on any
+non-localhost request; local `favicon.ico` included). This is the
+only official offline mode. (`file://` was spot-checked 2026-12-30
+and happened to load with zero errors — `logs/file-url-check.json` —
+but it is not the promised/supported mode.)
+
+## Verify
+
+```
+npm test                                     # Node sim unit tests (16)
+npm run stability                            # 20 headless bot games -> logs/metrics.json (verify) + logs/stability-metrics.json (20-game stability)
+npm ci && npx playwright install --with-deps chromium
+npm run verify                               # target gate, see below
+```
+
+Verified 2026-12-30 in a clean `npm ci` environment (Node v24.22.1,
+Playwright 1.66.1 bundled Chromium, viewport 1280x720, SwiftShader
+flags in `playwright.config.ts`): `npm test` 16/16, stability 20/20,
+`npm run verify` **16/16 PASS, console.error = 0, pageerror = 0,
+external requests = 0, exit 0**.
+
+## Environment
+
+Node >= 20 (stability evidence produced on Node v24.22.1),
+Playwright 1.66.1 exact (`@playwright/test` devDependency),
+PlayCanvas Engine v2.25.0 bundled under `vendor/` (SHA-256 verified),
+SwiftShader flags in `playwright.config.ts` for headless WebGL.
+
+## Licence / provenance
+
+Game design, code, procedural geometry are original. Third-party:
+PlayCanvas Engine (MIT), Playwright (Apache-2.0) — see `LICENSES.md`;
+third-party components remain under their original licences. Original
+work is granted to the buyer perpetually and royalty-free for AI model
+training and evaluation, rewriting/modification and redistribution per
+platform terms.

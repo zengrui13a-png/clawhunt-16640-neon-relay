@@ -1,0 +1,135 @@
+{
+  "generatedAt": "2026-12-30T00:49:49.279Z",
+  "environment": {
+    "node": "v24.22.1",
+    "playwright": "1.66.1",
+    "viewport": "1280x720",
+    "chromiumArgs": [
+      "--use-gl=angle",
+      "--use-angle=swiftshader",
+      "--enable-unsafe-swiftshader"
+    ]
+  },
+  "target": "reference",
+  "pass": true,
+  "checks": [
+    {
+      "name": "required files",
+      "ok": true,
+      "detail": "18 files present"
+    },
+    {
+      "name": "spec contains assertions 01-16",
+      "ok": true,
+      "detail": "found [01,02,03,04,05,06,07,08,09,10,11,12,13,14,15,16]"
+    },
+    {
+      "name": "vendor vendor/playcanvas.min.js",
+      "ok": true,
+      "detail": "sha256 15b1bfec99ac… matches baseline"
+    },
+    {
+      "name": "vendor vendor/PLAYCANVAS-LICENSE.txt",
+      "ok": true,
+      "detail": "sha256 42fa51ddd556… matches baseline"
+    },
+    {
+      "name": "node sim unit tests",
+      "ok": true,
+      "detail": "16/16 pass, 0 fail"
+    },
+    {
+      "name": "playwright installed",
+      "ok": true,
+      "detail": "@playwright/test 1.66.1"
+    },
+    {
+      "name": "static server",
+      "ok": true,
+      "detail": "http://127.0.0.1:39493"
+    },
+    {
+      "name": "playwright 16/16",
+      "ok": true,
+      "detail": "16/16 passed against target=reference"
+    },
+    {
+      "name": "zero external / zero console / zero page errors (assertion 15 evidence)",
+      "ok": true,
+      "detail": "external=0, console=0, page=0, engineVersion=2.25.0"
+    }
+  ],
+  "blockers": [],
+  "missingFiles": [],
+  "specAssertions": [
+    "01",
+    "02",
+    "03",
+    "04",
+    "05",
+    "06",
+    "07",
+    "08",
+    "09",
+    "10",
+    "11",
+    "12",
+    "13",
+    "14",
+    "15",
+    "16"
+  ],
+  "vendor": {
+    "vendor/playcanvas.min.js": {
+      "exists": true,
+      "sha256": "15b1bfec99ac8d0387e2becb68f18446ac9a99dcb16dcd8321c64d109e62eafd",
+      "expected": "15b1bfec99ac8d0387e2becb68f18446ac9a99dcb16dcd8321c64d109e62eafd",
+      "ok": true
+    },
+    "vendor/PLAYCANVAS-LICENSE.txt": {
+      "exists": true,
+      "sha256": "42fa51ddd556be151a29f381fb97ee975825dcc454e805ea3ea9c079cca04d34",
+      "expected": "42fa51ddd556be151a29f381fb97ee975825dcc454e805ea3ea9c079cca04d34",
+      "ok": true
+    }
+  },
+  "simTests": {
+    "pass": 16,
+    "fail": 0,
+    "total": 16,
+    "exitCode": 0,
+    "ok": true
+  },
+  "playwright": {
+    "installed": true,
+    "version": "1.66.1",
+    "browserExecutable": null,
+    "ran": true,
+    "exitCode": 0,
+    "total": 16,
+    "passed": 16,
+    "failed": 0,
+    "assertions": {
+      "10": "passed",
+      "11": "passed",
+      "12": "passed",
+      "13": "passed",
+      "14": "passed",
+      "15": "passed",
+      "16": "passed",
+      "01": "passed",
+      "02": "passed",
+      "03": "passed",
+      "04": "passed",
+      "05": "passed",
+      "06": "passed",
+      "07": "passed",
+      "08": "passed",
+      "09": "passed"
+    },
+    "zeroExternal": true,
+    "zeroConsoleErrors": true,
+    "zeroPageErrors": true,
+    "engineVersion": "2.25.0"
+  }
+}

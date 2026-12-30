@@ -1,0 +1,171 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<link rel="icon" href="../favicon.ico">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Neon Relay — reference</title>
+<style>
+  html,body{margin:0;height:100%;background:#070b1a;color:#e8ecff;
+    font-family:system-ui,-apple-system,"Segoe UI",sans-serif;overflow:hidden}
+  #game-canvas{position:absolute;inset:0;width:100%;height:100%;touch-action:none;display:block}
+
+  /* ---------- HUD ---------- */
+  #hud{position:absolute;top:0;left:0;right:0;display:flex;flex-direction:column;
+    align-items:center;gap:6px;padding:10px 12px 4px;pointer-events:none;z-index:10}
+  html.engine-missing #hud{margin-top:46px}
+  #hud-top{display:flex;gap:14px;align-items:center;justify-content:center;flex-wrap:wrap;
+    background:rgba(8,12,32,.62);border:1px solid rgba(140,160,255,.25);
+    border-radius:14px;padding:6px 18px}
+  #timer{font-size:34px;font-weight:800;line-height:1;min-width:52px;text-align:center;
+    font-variant-numeric:tabular-nums}
+  #timer.urgent{color:#ff596f}
+  #phase{font-size:13px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;
+    background:rgba(120,150,255,.18);border-radius:999px;padding:3px 12px}
+  #holder{font-size:16px;font-weight:700;min-width:190px;text-align:center}
+  #ring-info{font-size:13px;color:#aeb9e8;font-variant-numeric:tabular-nums}
+
+  #scores{display:flex;gap:10px;justify-content:center;flex-wrap:wrap}
+  .player-card{background:rgba(8,12,32,.62);border:1px solid rgba(140,160,255,.25);
+    border-top:4px solid #888;border-radius:12px;padding:5px 14px 7px;min-width:104px;
+    text-align:center;transition:opacity .3s}
+  .player-card[data-player="0"]{border-top-color:#ff596f}
+  .player-card[data-player="1"]{border-top-color:#4dd8ff}
+  .player-card[data-player="2"]{border-top-color:#8cff73}
+  .player-card[data-player="3"]{border-top-color:#ffcc4d}
+  .player-card .pname{font-size:13px;font-weight:700;letter-spacing:.06em}
+  .player-card .bot-tag{color:#93a3d9;font-weight:600}
+  .player-card .pscore{font-size:26px;font-weight:800;line-height:1.1;font-variant-numeric:tabular-nums}
+  .player-card .pmeta{font-size:12px;color:#aeb9e8;display:flex;gap:8px;justify-content:center}
+  .player-card .holder-badge{color:#ffe95e;font-weight:800;visibility:hidden}
+  .player-card.has-ball{box-shadow:0 0 0 2px rgba(255,233,94,.75),0 0 18px rgba(255,233,94,.35)}
+  .player-card.has-ball .holder-badge{visibility:visible}
+  .player-card.charging{box-shadow:0 0 0 2px rgba(255,255,255,.8)}
+  .player-card.eliminated{opacity:.42;filter:grayscale(.8)}
+  .player-card .combo.hot{color:#ffb04d;font-weight:800}
+
+  #charge-wrap{display:flex;align-items:center;gap:10px;width:min(480px,86vw)}
+  #charge-label{font-size:13px;font-weight:700;min-width:150px;text-align:right;
+    font-variant-numeric:tabular-nums}
+  #charge-bar{position:relative;flex:1;height:14px;border-radius:999px;
+    background:rgba(255,255,255,.12);border:1px solid rgba(140,160,255,.35);overflow:hidden}
+  #charge-fill{height:100%;width:0%;border-radius:999px;
+    background:linear-gradient(90deg,#4dd8ff,#8cff73 60%,#ffcc4d 85%,#ff596f)}
+  #charge-fill.overload{background:repeating-linear-gradient(45deg,#ff596f 0 10px,#ff2e4d 10px 20px)}
+  #charge-overload-mark{position:absolute;top:0;bottom:0;left:90%;width:2px;background:#fff;opacity:.85}
+
+  #judgement{min-height:30px;font-size:24px;font-weight:800;text-align:center;
+    text-shadow:0 2px 10px rgba(0,0,0,.7);opacity:0;transition:opacity .25s}
+  #judgement.show{opacity:1}
+  #judgement[data-kind="perfect"]{color:#ffe95e}
+  #judgement[data-kind="catch"]{color:#8cff73}
+  #judgement[data-kind="intercept"]{color:#4dd8ff}
+  #judgement[data-kind="rescue"]{color:#ff9de2}
+  #judgement[data-kind="miss"]{color:#ff8fa0}
+  #event-banner{min-height:22px;font-size:16px;font-weight:700;text-align:center;color:#ffd28a;
+    text-shadow:0 2px 8px rgba(0,0,0,.7);opacity:0;transition:opacity .25s}
+  #event-banner.show{opacity:1}
+
+  /* ---------- help / pause / error ---------- */
+  #help{position:absolute;left:12px;bottom:19%;z-index:10;max-width:320px;pointer-events:none;
+    background:rgba(8,12,32,.58);border:1px solid rgba(140,160,255,.22);border-radius:12px;
+    padding:9px 14px;font-size:13px;line-height:1.45;color:#cdd6ff}
+  #help h2{margin:0 0 4px;font-size:13px;letter-spacing:.1em;text-transform:uppercase;color:#93a3d9}
+  #help ol{margin:0;padding-left:18px}
+  #help .controls{margin-top:6px;color:#93a3d9}
+  @media (max-width:760px){#help{display:none}#holder{min-width:0}}
+  #paused{position:absolute;inset:0;z-index:20;display:none;align-items:center;justify-content:center;
+    background:rgba(4,6,16,.45);pointer-events:none}
+  #paused .card{background:#101736;border:1px solid rgba(140,160,255,.4);border-radius:14px;
+    padding:20px 34px;text-align:center;font-size:22px;font-weight:800}
+  #paused .sub{font-size:14px;font-weight:600;color:#aeb9e8;margin-top:6px}
+  #engine-error{position:absolute;top:0;left:0;right:0;z-index:999;display:none;
+    align-items:center;justify-content:center;background:#4a1020;color:#ffd7de;
+    padding:10px 18px;text-align:center;font-size:14px;font-weight:700;pointer-events:none}
+
+  /* ---------- touch zones ---------- */
+  #zones{position:absolute;left:0;right:0;bottom:0;display:grid;
+    grid-template-columns:repeat(4,1fr);height:17%;z-index:10}
+  .zone{background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.16);
+    border-top:5px solid #888;color:#e8ecff;font-size:15px;font-weight:700;
+    touch-action:none;user-select:none;-webkit-user-select:none;cursor:pointer}
+  .zone[data-player="0"]{border-top-color:#ff596f}
+  .zone[data-player="1"]{border-top-color:#4dd8ff}
+  .zone[data-player="2"]{border-top-color:#8cff73}
+  .zone[data-player="3"]{border-top-color:#ffcc4d}
+  .zone .zone-key{display:block;font-size:24px;font-weight:800}
+  .zone .zone-hint{display:block;font-size:12px;font-weight:600;color:#aeb9e8}
+  .zone.held{background:rgba(255,255,255,.22)}
+  .zone.bot-zone{opacity:.55}
+
+  /* ---------- settlement ---------- */
+  #settlement{position:absolute;inset:0;z-index:30;display:none;align-items:center;
+    justify-content:center;background:rgba(4,6,16,.72)}
+  #settlement .card{background:#101736;border:1px solid rgba(140,160,255,.4);
+    padding:26px 40px;border-radius:16px;text-align:center;min-width:min(340px,86vw)}
+  #winner{margin:0 0 14px;font-size:32px}
+  #ranking{margin:0 0 18px;padding:0;list-style:none;text-align:left;font-size:17px}
+  #ranking li{display:flex;justify-content:space-between;gap:26px;padding:5px 10px;
+    border-radius:8px;font-variant-numeric:tabular-nums}
+  #ranking li:first-child{background:rgba(255,233,94,.14);font-weight:800}
+  #ranking .rmeta{color:#aeb9e8;font-size:13px}
+  #restart{font-size:17px;font-weight:800;padding:10px 26px;border-radius:999px;border:0;
+    background:#4dd8ff;color:#06121f;cursor:pointer}
+  #restart:hover{background:#8ce6ff}
+  button{cursor:pointer}
+</style>
+</head>
+<body>
+<canvas id="game-canvas"></canvas>
+
+<div id="hud">
+  <div id="hud-top">
+    <span id="timer">60</span>
+    <span id="phase">ready</span>
+    <span id="holder">Player 1 has the ball</span>
+    <span id="ring-info"></span>
+  </div>
+  <div id="scores"></div>
+  <div id="charge-wrap">
+    <span id="charge-label">Hold to charge</span>
+    <div id="charge-bar"><div id="charge-fill"></div><div id="charge-overload-mark"></div></div>
+  </div>
+  <div id="judgement" role="status" aria-live="polite"></div>
+  <div id="event-banner" role="status" aria-live="polite"></div>
+</div>
+
+<div id="help">
+  <h2>How to play</h2>
+  <ol>
+    <li><b>Holder:</b> hold your key / zone to charge, release to pass. Charge 90+ is an
+      <b>overload</b> throw that flies wide.</li>
+    <li><b>Receiver:</b> press as the ball arrives to catch — perfect timing scores more,
+      and anyone else can press in the perfect window to <b>intercept</b>.</li>
+    <li><b>Survive:</b> rescue overload throws, dodge the pulse sector, and don't be the
+      lowest score when the ring shrinks. Highest score wins.</li>
+  </ol>
+  <div class="controls">P1 <b>A</b> · P2 <b>L</b> · P3 <b>V</b> · P4 <b>N</b> (or touch zones)
+    · <b>P</b> pause · <b>R</b> restart at settlement</div>
+</div>
+
+<div id="zones">
+  <button class="zone" data-player="0"><span class="zone-key">P1 · A</span><span class="zone-hint">hold / press</span></button>
+  <button class="zone" data-player="1"><span class="zone-key">P2 · L</span><span class="zone-hint">hold / press</span></button>
+  <button class="zone" data-player="2"><span class="zone-key">P3 · V</span><span class="zone-hint">hold / press</span></button>
+  <button class="zone" data-player="3"><span class="zone-key">P4 · N</span><span class="zone-hint">hold / press</span></button>
+</div>
+
+<div id="paused"><div class="card">⏸ Paused<div class="sub">Press P to resume</div></div></div>
+
+<div id="settlement"><div class="card">
+  <h2 id="winner"></h2>
+  <ol id="ranking"></ol>
+  <button id="restart">Restart (R)</button>
+</div></div>
+
+<div id="engine-error" role="alert"></div>
+<script src="../vendor/playcanvas.min.js"></script>
+<script src="sim.js"></script>
+<script src="game.js"></script>
+</body>
+</html>

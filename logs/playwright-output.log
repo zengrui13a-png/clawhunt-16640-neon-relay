@@ -1,0 +1,141 @@
+Neon Relay verify — target=reference — 2026-12-30T00:49:49.279Z
+
+PASS  required files — 18 files present
+PASS  spec contains assertions 01-16 — found [01,02,03,04,05,06,07,08,09,10,11,12,13,14,15,16]
+PASS  vendor vendor/playcanvas.min.js — sha256 15b1bfec99ac… matches baseline
+PASS  vendor vendor/PLAYCANVAS-LICENSE.txt — sha256 42fa51ddd556… matches baseline
+PASS  node sim unit tests — 16/16 pass, 0 fail
+PASS  playwright installed — @playwright/test 1.66.1
+PASS  static server — http://127.0.0.1:39493
+PASS  playwright 16/16 — 16/16 passed against target=reference
+PASS  zero external / zero console / zero page errors (assertion 15 evidence) — external=0, console=0, page=0, engineVersion=2.25.0
+
+--- node sim unit tests (TAP) ---
+TAP version 13
+# Subtest: ray-sphere sweep: hit, miss, inside, maxDistance
+ok 1 - ray-sphere sweep: hit, miss, inside, maxDistance
+  ---
+  duration_ms: 1.684349
+  type: 'test'
+  ...
+# Subtest: seed reproducibility: same seed + bot inputs => identical snapshot
+ok 2 - seed reproducibility: same seed + bot inputs => identical snapshot
+  ---
+  duration_ms: 9.065066
+  type: 'test'
+  ...
+# Subtest: different seed diverges (pulse/speed schedule)
+ok 3 - different seed diverges (pulse/speed schedule)
+  ---
+  duration_ms: 5.736767
+  type: 'test'
+  ...
+# Subtest: charge and throw: holder releases, ball flies to next alive player
+ok 4 - charge and throw: holder releases, ball flies to next alive player
+  ---
+  duration_ms: 0.496035
+  type: 'test'
+  ...
+# Subtest: overload throw flies wide and can be rescued
+ok 5 - overload throw flies wide and can be rescued
+  ---
+  duration_ms: 0.490156
+  type: 'test'
+  ...
+# Subtest: catch window boundary: press at arrival catches, late press drops
+ok 6 - catch window boundary: press at arrival catches, late press drops
+  ---
+  duration_ms: 0.69903
+  type: 'test'
+  ...
+# Subtest: same-press grace: attempts within 50ms resolve together
+ok 7 - same-press grace: attempts within 50ms resolve together
+  ---
+  duration_ms: 0.429615
+  type: 'test'
+  ...
+# Subtest: held latch: repeat presses do not retrigger charge
+ok 8 - held latch: repeat presses do not retrigger charge
+  ---
+  duration_ms: 0.268413
+  type: 'test'
+  ...
+# Subtest: pause freezes tick; settlement locks input; restart clears scores
+ok 9 - pause freezes tick; settlement locks input; restart clears scores
+  ---
+  duration_ms: 1.217749
+  type: 'test'
+  ...
+# Subtest: shrink elimination at 50% and 75% with 4 players
+ok 10 - shrink elimination at 50% and 75% with 4 players
+  ---
+  duration_ms: 2.079724
+  type: 'test'
+  ...
+# Subtest: bots fill seats and a bot-only match settles with a winner or tie
+ok 11 - bots fill seats and a bot-only match settles with a winner or tie
+  ---
+  duration_ms: 1.145601
+  type: 'test'
+  ...
+# Subtest: snapshot is JSON-serializable and frozen
+ok 12 - snapshot is JSON-serializable and frozen
+  ---
+  duration_ms: 1.461916
+  type: 'test'
+  ...
+# Subtest: config clamping and fallback
+ok 13 - config clamping and fallback
+  ---
+  duration_ms: 0.308884
+  type: 'test'
+  ...
+# Subtest: bot relay does not deadlock after a catch (held latch release)
+ok 14 - bot relay does not deadlock after a catch (held latch release)
+  ---
+  duration_ms: 4.139578
+  type: 'test'
+  ...
+# Subtest: true 3D ray: same XZ, different layer misses; same layer hits
+ok 15 - true 3D ray: same XZ, different layer misses; same layer hits
+  ---
+  duration_ms: 0.543386
+  type: 'test'
+  ...
+# Subtest: obstacle pulse sector blocks catch ray (occlusion)
+ok 16 - obstacle pulse sector blocks catch ray (occlusion)
+  ---
+  duration_ms: 0.571919
+  type: 'test'
+  ...
+1..16
+# tests 16
+# suites 0
+# pass 16
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 178.286854
+
+--- playwright ---
+Playwright @playwright/test 1.66.1 target=reference baseURL=http://127.0.0.1:39493 executable=(playwright bundled chromium)
+exit code: 0
+PASS  01 charge-release pass: target is next alive player, power matches hold time [passed]
+PASS  02 catch window: press inside window catches, judgement detail exposed, early press misses [passed]
+PASS  03 perfect window intercept scores more than a plain catch [passed]
+PASS  04 overload pass can be rescued; unrescued overload drops and clears combo [passed]
+PASS  05 same seed + same inputs produce identical snapshots [passed]
+PASS  06 different seeds diverge in pulse/speed sequence [passed]
+PASS  07 same-press grace: <=50ms resolves together, >50ms first press wins, exact tie shares [passed]
+PASS  08 four keys and four touch zones register per player; long-press repeat does not retrigger [passed]
+PASS  09 obstacle pulse hitting the holder clears combo [passed]
+PASS  10 ring speed changes happen and stay inside the speed table [passed]
+PASS  11 shrink stages eliminate the lowest score, ring radius 10 -> 8 -> 6 [passed]
+PASS  12 bots fill to four players and complete a catch loop [passed]
+PASS  13 pause freezes tick and resume does not jump [passed]
+PASS  14 settlement ranking is correct, input locks, restart clears scores [passed]
+PASS  15 offline zero external requests, zero console/page errors, engine present [passed]
+PASS  16 HUD scores/timer/phase match __GAME_STATE__, engine v2.x [passed]
+
+VERIFY: PASS (16/16, zero external, zero errors)

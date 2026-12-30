@@ -1,0 +1,20 @@
+{
+  "name": "neon-relay-party",
+  "version": "1.0.0",
+  "description": "PlayCanvas party game development task package (starter + reference + verifier)",
+  "scripts": {
+    "start": "node tools/serve.mjs",
+    "verify": "node tools/verify.mjs",
+    "test": "node --test tests/sim.test.mjs",
+    "three-states": "node tools/run-three-states.mjs",
+    "stability": "node tools/stability.mjs"
+  },
+  "keywords": ["playcanvas", "party-game", "playwright"],
+  "author": "Neon Relay Author",
+  "license": "SEE LICENSE IN LICENSES.md",
+  "devDependencies": {
+    "@playwright/test": "1.66.1"
+  },
+  "private": true,
+  "engines": { "node": ">=20" }
+}

@@ -1,0 +1,33 @@
+{
+  "phase": "settlement",
+  "winner": 1,
+  "scores": [
+    0,
+    5,
+    2,
+    4
+  ],
+  "bots": [
+    false,
+    true,
+    true,
+    true
+  ],
+  "judgements": [
+    "catch",
+    "perfect"
+  ],
+  "events": [
+    "start",
+    "throw",
+    "catch",
+    "perfect",
+    "eliminate",
+    "pulse",
+    "settlement"
+  ],
+  "engineVersion": "2.25.0",
+  "external": [],
+  "consoleErrors": [],
+  "pageErrors": []
+}
