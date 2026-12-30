@@ -3,11 +3,8 @@
 Status: browser-verified delivery package (2026-12-30).
 
 - Repository: <TO_FILL_AFTER_GITHUB_CREATE> (public, per platform terms)
-- Commit: <TO_FILL_AFTER_FREEZE> — the frozen commit hash is stated
-  in the platform delivery text alongside the repository URL; it is
-  intentionally not written into this file, because a commit cannot
-  contain its own hash (self-reference). The placeholders above are
-  filled from that same delivery text when the repository is created.
+- Commit: stated in the platform delivery submission text (not embedded
+  in this file, as a git commit cannot contain its own hash).
 - Deadline: 2027-01-01 20:18 (Beijing time).
 
 ## Reproduce
