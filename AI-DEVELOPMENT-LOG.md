@@ -53,3 +53,6 @@
   `tools/agent-trial.mjs` to a self-contained 2-session real-browser
   trial (10/10 directly observing `catch`/`perfect`/`intercept`/`rescue`
   + pause/lock/restart, no test hook). All evidence regenerated.
+- 2026-12-30: Final refinement round. Converted `starter/sim.js` to a
+  clean frozen-API stub (no reference logic leaked) and added a 1-click
+  HUD mode switcher (`1P+Bots` / `2P` / `3P` / `4P`) to `reference/`.

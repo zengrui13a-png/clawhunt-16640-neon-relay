@@ -60,3 +60,9 @@
   `tools/run-three-states.mjs`, `tools/stability.mjs`, `tools/serve.mjs`,
   and `tools/file-url-check.mjs`; removed hardcoded sandbox fallback
   and `#16636` strings from `tools/verify.mjs`.
+- 2026-12-30: Final refinement round. Replaced `starter/sim.js` with a
+  minimal non-leaking frozen-API skeleton stub (matches `SIM-API.md`
+  shape so `starter/` boots cleanly with `implemented: false` and 0
+  errors without giving away `reference/sim.js` logic). Added a 1-click
+  HUD mode switcher (`1P+Bots` / `2P` / `3P` / `4P`) in
+  `reference/index.html` and `reference/game.js`.

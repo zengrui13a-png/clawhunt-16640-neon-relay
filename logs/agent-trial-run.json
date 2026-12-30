@@ -1,14 +1,14 @@
 {
-  "generatedAt": "2026-12-30T02:31:42.406Z",
+  "generatedAt": "2026-12-30T02:45:36.348Z",
   "method": "real Chromium browser + physical keyboard events + read-only __GAME_STATE__ (no test hook)",
   "engineVersion": "2.25.0",
   "phase": "settlement",
-  "winner": 2,
+  "winner": 1,
   "scores": [
     0,
-    5,
     7,
-    1
+    2,
+    4
   ],
   "bots": [
     false,
@@ -36,12 +36,12 @@
   "sessionA_mainMatch": {
     "url": "/reference/?seed=42&duration=10&players=4&humans=1",
     "phase": "settlement",
-    "winner": 2,
+    "winner": 1,
     "scores": [
       0,
-      5,
       7,
-      1
+      2,
+      4
     ],
     "bots": [
       false,
@@ -64,8 +64,8 @@
     ],
     "pauseCheck": {
       "ok": true,
-      "pausedTick": 93,
-      "after250msTick": 93
+      "pausedTick": 90,
+      "after250msTick": 90
     },
     "inputLocked": true,
     "restartOk": true,
@@ -94,8 +94,8 @@
     ],
     "interceptDetail": {
       "player": 3,
-      "dtTicks": 0,
-      "closestApproach": 0.4,
+      "dtTicks": -3,
+      "closestApproach": 0.4253,
       "playerLayer": 1,
       "targetLayer": 1
     },
@@ -119,8 +119,8 @@
         "lastJudgement": {
           "player": 3,
           "kind": "intercept",
-          "dtTicks": 0,
-          "closestApproach": 0.4,
+          "dtTicks": -3,
+          "closestApproach": 0.425,
           "blocked": false,
           "overload": false
         }
@@ -134,8 +134,8 @@
           "overload": true,
           "power": 100,
           "target": 0,
-          "tick": 145,
-          "arriveTick": 162
+          "tick": 146,
+          "arriveTick": 163
         },
         "lastJudgement": {
           "player": 1,

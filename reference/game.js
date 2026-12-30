@@ -105,6 +105,26 @@
 
   document.getElementById('restart').addEventListener('click', restartGame);
 
+  // 1-click player mode switcher (preserves seed/duration query params).
+  var activeMode = botsOff ? (state.players.length + 'p') : '1p-bots';
+  document.querySelectorAll('#mode-switch .mode-btn').forEach(function (btn) {
+    var m = btn.dataset.mode;
+    if (m === activeMode) btn.classList.add('active');
+    btn.addEventListener('click', function () {
+      var next = new URLSearchParams();
+      if (params.has('seed')) next.set('seed', params.get('seed'));
+      if (params.has('duration')) next.set('duration', params.get('duration'));
+      if (m === '1p-bots') {
+        next.set('players', '4');
+        next.set('humans', '1');
+      } else {
+        next.set('players', m[0]);
+        next.set('bots', '0');
+      }
+      location.search = next.toString();
+    });
+  });
+
   function restartGame() {
     NeonRelaySim.restart(state);
     clearHeld();

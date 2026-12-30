@@ -59,12 +59,12 @@ observed, engine 2.25.0, external requests 0, console/page errors 0.
 
 `node tools/agent-trial.mjs` using physical keyboard events and
 read-only `window.__GAME_STATE__()` only (no test hook):
-- Session A (seed 42, 10 s, seat 1 vs 3 bots): `scores [0, 5, 7, 1]`
-  (Player 3 bot won), `KeyP` pause froze `tick=93` across 250 ms,
+- Session A (seed 42, 10 s, seat 1 vs 3 bots): `scores [0, 7, 2, 4]`
+  (Player 2 bot won), `KeyP` pause froze `tick=90` across 250 ms,
   settlement input locked, `#restart` reset scores to 0
   (`logs/settlement.png`).
 - Session B (`?bots=0`, pure-human real keys): triggered `intercept`
-  (`dtTicks=0`, `closestApproach=0.4`, same layer 1) and overload
+  (`dtTicks=-3`, `closestApproach=0.4253`, same layer 1) and overload
   `rescue` (`power=100`, `dtTicks=-7`, `closestApproach=0.4997`).
 All four judgement kinds observed directly in browser (`10/10`),
 Node unit tests 17/17, external/console/page errors all 0

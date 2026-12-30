@@ -2,8 +2,9 @@
 
 `reference/sim.js` is a UMD pure-logic module (browser global
 `NeonRelaySim`, Node `require`). No DOM, no PlayCanvas, no wall clock,
-no `Math.random`. Starter and reference share this exact file shape;
-starter leaves gameplay wiring as TODO.
+no `Math.random`. `starter/sim.js` exposes the same frozen contract
+as a minimal skeleton stub (no reference gameplay logic leaked);
+both simulation rules and scene/HUD wiring are TODO in `starter/`.
 
 ## Functions
 

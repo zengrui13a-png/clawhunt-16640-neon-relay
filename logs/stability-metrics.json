@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-30T02:25:46.217Z",
+  "generatedAt": "2026-12-30T02:43:53.843Z",
   "tool": "tools/stability.mjs",
   "scope": "headless sim only (reference/sim.js, bots fill 4 seats); no rendering",
   "node": "v24.14.1",
@@ -61,7 +61,7 @@
       "drop": 14,
       "pulse-hit": 6
     },
-    "totalWallMs": 149.8
+    "totalWallMs": 147.2
   },
   "games": [
     {
@@ -106,7 +106,7 @@
         "settlement": 1
       },
       "snapshotSha256": "b513e5e5cfaea24a4c28df5e486c83f04b9383145c0b83390b5126689f38b098",
-      "wallMs": 17.7,
+      "wallMs": 18.2,
       "pass": true,
       "failures": []
     },
@@ -152,7 +152,7 @@
         "settlement": 1
       },
       "snapshotSha256": "b513e5e5cfaea24a4c28df5e486c83f04b9383145c0b83390b5126689f38b098",
-      "wallMs": 8,
+      "wallMs": 7.9,
       "pass": true,
       "failures": []
     },
@@ -199,7 +199,7 @@
         "settlement": 1
       },
       "snapshotSha256": "63a50236ce246e7759242e5fd13113681e8a5cd8babf78bbdda951bc62b9c56f",
-      "wallMs": 7.5,
+      "wallMs": 7.2,
       "pass": true,
       "failures": []
     },
@@ -246,7 +246,7 @@
         "settlement": 1
       },
       "snapshotSha256": "83f148e8d641ab694612d4262f34f47174a38a2ede0a590567923feae0bdc759",
-      "wallMs": 6.8,
+      "wallMs": 6.9,
       "pass": true,
       "failures": []
     },
@@ -293,7 +293,7 @@
         "settlement": 1
       },
       "snapshotSha256": "79f03c473b2a9febae11dbce304cb69e6da98ae67c9e2cd0c410bf0e3782e054",
-      "wallMs": 6.2,
+      "wallMs": 6.3,
       "pass": true,
       "failures": []
     },
@@ -340,7 +340,7 @@
         "settlement": 1
       },
       "snapshotSha256": "e92699d017a1475dfd1c0efeb42bf701ca4e91cf1440eda8271247238ed0354e",
-      "wallMs": 6.9,
+      "wallMs": 6.5,
       "pass": true,
       "failures": []
     },
@@ -387,7 +387,7 @@
         "settlement": 1
       },
       "snapshotSha256": "7b085cd2637a26ca924c4f7250d18d864682ef4c937f9736bdec7e8da3327f00",
-      "wallMs": 7.1,
+      "wallMs": 7.3,
       "pass": true,
       "failures": []
     },
@@ -434,7 +434,7 @@
         "settlement": 1
       },
       "snapshotSha256": "4b5f6946f0ce4a720f01c8b30d2cb2a0e2e0324ca4b6dcd5df85c24fc5dd3cc2",
-      "wallMs": 6.7,
+      "wallMs": 7.8,
       "pass": true,
       "failures": []
     },
@@ -481,7 +481,7 @@
         "settlement": 1
       },
       "snapshotSha256": "4d3136b3de87455185d66c9528854a38eeca9a78ace023075ad5f604d5d065ba",
-      "wallMs": 7.9,
+      "wallMs": 6.5,
       "pass": true,
       "failures": []
     },
@@ -527,7 +527,7 @@
         "settlement": 1
       },
       "snapshotSha256": "bee370c0b98a6e23bd973e1250324cd3bcbf9a0e11078b404e3c6aacaf70dcbe",
-      "wallMs": 7.5,
+      "wallMs": 8.3,
       "pass": true,
       "failures": []
     },
@@ -574,7 +574,7 @@
         "settlement": 1
       },
       "snapshotSha256": "cef4cc4bfd5b7a02d2d6fec48881421493139439f9d18cc4ca37116413545b05",
-      "wallMs": 6.7,
+      "wallMs": 7.7,
       "pass": true,
       "failures": []
     },
@@ -620,7 +620,7 @@
         "settlement": 1
       },
       "snapshotSha256": "4083d238599a7f3b016758b887f87102a7a32aa17bfd1cb1c3f6734b7c2dd5f6",
-      "wallMs": 6.7,
+      "wallMs": 6.1,
       "pass": true,
       "failures": []
     },
@@ -667,7 +667,7 @@
         "settlement": 1
       },
       "snapshotSha256": "fd8deb0fbacb35dd9f4dfedb776f3306d33134baaa796d6094af41746147b71c",
-      "wallMs": 7.8,
+      "wallMs": 5.4,
       "pass": true,
       "failures": []
     },
@@ -714,7 +714,7 @@
         "settlement": 1
       },
       "snapshotSha256": "34f1d5435d6464237d34e5e1eb4c1993ae4850b27320a8751c3dfac18974b657",
-      "wallMs": 6.1,
+      "wallMs": 6,
       "pass": true,
       "failures": []
     },
@@ -807,7 +807,7 @@
         "settlement": 1
       },
       "snapshotSha256": "69c56958002336271063ac90083ff7476abd53408ed64616a681c8cfca57a0a4",
-      "wallMs": 6.1,
+      "wallMs": 5.7,
       "pass": true,
       "failures": []
     },
@@ -855,7 +855,7 @@
         "settlement": 1
       },
       "snapshotSha256": "004a22db2473b89fbc8ac87940b7b4708a4e5d758bb50b7367a9d22b20c6c7b3",
-      "wallMs": 6.4,
+      "wallMs": 5.8,
       "pass": true,
       "failures": []
     },
@@ -901,7 +901,7 @@
         "settlement": 1
       },
       "snapshotSha256": "ec61005b1d35ad6547edf5072264d781b0cadc49d8588450e8723973de4723d9",
-      "wallMs": 6.2,
+      "wallMs": 5.9,
       "pass": true,
       "failures": []
     },
@@ -948,7 +948,7 @@
         "settlement": 1
       },
       "snapshotSha256": "c2a6d5603c2ea1abe8416060dc37cffba85c0782acafad1cf36aba9c0b236609",
-      "wallMs": 5.8,
+      "wallMs": 5.7,
       "pass": true,
       "failures": []
     },
@@ -996,7 +996,7 @@
         "settlement": 1
       },
       "snapshotSha256": "e8725c16c1bd90b840bdbb607cb4b6fa51e789c3cbf74c5a93c55fa4b286708a",
-      "wallMs": 9.7,
+      "wallMs": 10.1,
       "pass": true,
       "failures": []
     }

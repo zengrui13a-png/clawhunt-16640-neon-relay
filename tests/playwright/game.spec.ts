@@ -26,8 +26,8 @@
  *
  * If the hook is missing (starter, partial) tests fail explicitly with
  * that reason — nothing is skipped and there is no headless-sim fallback
- * (the starter ships the same complete sim.js, so a fallback would let
- * starter/partial pass and destroy three-state discrimination). If the
+ * (starter/sim.js is a frozen-API stub without gameplay logic, so a
+ * fallback would be meaningless and starter/partial must fail honestly). If the
  * vendor engine is missing, 15/16 fail on engineVersion:null and the
  * visible #engine-error banner; logic assertions still run headlessly.
  *

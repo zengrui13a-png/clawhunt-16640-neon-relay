@@ -21,8 +21,8 @@ executable verifier and agent trial rubric.
 - `DESIGN-CHANGELOG.md` — design revision record (platform bonus)
 - `AI-DEVELOPMENT-LOG.md` — AI development trajectory (platform bonus)
 - `TRIAL-FEEDBACK.md` — playtest/trial feedback with resulting fixes (platform bonus)
-- `starter/` — scene skeleton, gameplay wiring TODO, sim provided complete
-- `reference/` — playable game (sim.js + game.js)
+- `starter/` — scene skeleton + frozen-API `sim.js` stub (no reference gameplay logic leaked), gameplay and wiring TODO
+- `reference/` — playable game (sim.js + game.js) with 1-click HUD mode switch (`1P+Bots` / `2P` / `3P` / `4P`)
 - `vendor/playcanvas.min.js` — bundled PlayCanvas Engine v2.25.0 (MIT, offline, SHA-256 verified), see `vendor/README.md`
 - `tests/sim.test.mjs` — Node unit tests (17: judgement incl. same-XZ different-layer miss, pulse occlusion, overload wide-flight trajectory; seed/grace/shrink/settlement)
 - `tests/playwright/` — 16-assertion suite (16/16 PASS in Chromium; human-input assertions run in `?bots=0` pure-human mode, zero-external network listener and non-black pixel check are hard gates)
@@ -44,7 +44,9 @@ rescue an overload throw (charge ≥ 90 flies wide). `P` pause, `R`
 restart from settlement. Bots fill empty seats to 4 by default
 (`?humans=1&players=4`). Pure-human same-screen play (2–4 humans, no
 bots) is `http://127.0.0.1:4173/reference/?bots=0&players=4`
-(`players=2..4`); `?bots=0` gives every seat human input.
+(`players=2..4`); `?bots=0` gives every seat human input. The HUD top
+bar also provides 1-click mode buttons (`1P+Bots`, `2P`, `3P`, `4P`)
+preserving `seed`/`duration`.
 Seats sit on deck layers 0/1/2/1; the catch ray is cast at the
 attempter's layer height, and an active obstacle-pulse sector blocks
 catch rays from inside the sector. Obstacle pulses clear the holder's combo, the

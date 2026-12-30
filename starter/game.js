@@ -1,6 +1,7 @@
 /*
- * Neon Relay starter — scene skeleton. Core gameplay wiring is TODO for
- * the solver; sim.js (frozen API, see ../SIM-API.md) is provided complete.
+ * Neon Relay starter — scene skeleton. Both starter/sim.js (frozen-API
+ * stub with no reference gameplay logic) and the scene/HUD/input wiring
+ * below are TODO for the solver; see ../SIM-API.md and ../requirements.md.
  * Preserve the DOM contract in index.html and the __GAME_STATE__ shape.
  */
 (function () {

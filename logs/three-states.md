@@ -1,6 +1,6 @@
 # Three-state verification — starter FAIL / partial FAIL / reference PASS
 
-Generated: 2026-12-30T02:30:21.885Z
+Generated: 2026-12-30T02:45:20.682Z
 
 Method: each state ran the full `tools/verify.mjs` gate in a temp copy of
 the package (node_modules symlinked when present). `partial` is the real

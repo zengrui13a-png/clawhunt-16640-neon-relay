@@ -25,8 +25,9 @@ guard plus console/pageerror collectors before `goto`.
 
 If the hook is missing (starter, or a build without the hook) tests
 fail explicitly with that reason — nothing is skipped, and
-there is no headless-sim fallback (the starter ships the same complete
-`sim.js`, so a fallback would let starter/partial pass). If the vendor
+there is no headless-sim fallback (`starter/sim.js` is a frozen-API
+stub without gameplay logic, and `starter` has no test hook or wiring,
+so starter/partial must fail honestly). If the vendor
 engine is missing, 15/16 fail on `engineVersion: null` and the visible
 `#engine-error` overlay.
 
