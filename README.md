@@ -62,7 +62,7 @@ but it is not the promised/supported mode.)
 
 ```
 npm test                                     # Node sim unit tests (16)
-npm run stability                            # 20 headless bot games -> logs/metrics.json (verify) + logs/stability-metrics.json (20-game stability)
+npm run stability                            # 20 headless bot games -> logs/stability-metrics.json
 npm ci && npx playwright install --with-deps chromium
 npm run verify                               # target gate, see below
 ```
