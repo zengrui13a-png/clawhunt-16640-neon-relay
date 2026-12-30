@@ -16,7 +16,7 @@
     seed: intParam('seed'),
     durationSec: intParam('duration'),
     players: intParam('players'),
-    humans: botsOff ? (intParam('players') || 4) : intParam('humans'),
+    humans: botsOff ? undefined : intParam('humans'),
     botsFill: !botsOff
   });
 

@@ -185,6 +185,11 @@ test('config clamping and fallback', () => {
   assert.equal(bad.config.seed, 42);
   assert.equal(bad.config.durationSec, 60);
   assert.equal(bad.config.players, 4);
+  const pureBad = Sim.createGame({ players: -2, humans: -2, botsFill: false });
+  assert.equal(pureBad.config.players, 2);
+  assert.equal(pureBad.config.humans, 2);
+  assert.equal(pureBad.config.botsFill, false);
+  assert.ok(pureBad.players.every((p) => !p.bot));
 });
 
 test('bot relay does not deadlock after a catch (held latch release)', () => {
@@ -291,6 +296,79 @@ test('grace window double-press by same player cannot self-tie or double-score',
   assert.equal(s.players[1].catches, 1);
   assert.equal(s.players[1].combo, 1);
   assert.deepEqual(s.lastJudgement.tiedPlayers, [1]);
+});
+
+test('shrink elimination purges pendingAttempts so eliminated player cannot score or deadlock ball', () => {
+  const s = Sim.start(Sim.createGame({ seed: 42, durationSec: 10, players: 4, humans: 4, botsFill: false }));
+  const idle = [{ pressed: false }, { pressed: false }, { pressed: false }, { pressed: false }];
+  s.players[0].score = 2;
+  s.players[1].score = 3;
+  s.players[2].score = 3;
+  s.players[3].score = 0;
+  while (s.tick < 236) Sim.step(s, idle);
+  for (let i = 0; i < 24; i++) Sim.step(s, [{ pressed: true }, {}, {}, {}]);
+  Sim.step(s, idle); // release at tick 261 -> arrives tick 302
+  while (s.tick < 298) Sim.step(s, idle);
+  Sim.step(s, [{}, {}, {}, { pressed: true }]); // tick 299 intercept queued inside grace window
+  assert.equal(s.pendingAttempts.length, 1);
+  Sim.step(s, idle); // tick 300 shrink eliminates P3
+  assert.equal(s.players[3].alive, false);
+  assert.equal(s.pendingAttempts.length, 0);
+  while (s.tick < 303) Sim.step(s, idle);
+  assert.equal(s.players[3].score, 0);
+  assert.notEqual(s.ball.holder, 3);
+  // Let flight resolve to drop; ball must land on an alive holder.
+  while (s.ball.flying && s.tick < 360) Sim.step(s, idle);
+  assert.equal(s.ball.flying, false);
+  assert.ok(s.ball.holder !== null && s.players[s.ball.holder].alive);
+});
+
+test('shrink elimination while holder is charging clears charging state', () => {
+  const s = Sim.start(Sim.createGame({ seed: 42, durationSec: 10, players: 4, humans: 4, botsFill: false }));
+  const idle = [{ pressed: false }, { pressed: false }, { pressed: false }, { pressed: false }];
+  s.players[0].score = 0;
+  s.players[1].score = 3;
+  s.players[2].score = 3;
+  s.players[3].score = 3;
+  while (s.tick < 290) Sim.step(s, idle);
+  for (let i = 0; i < 10; i++) Sim.step(s, [{ pressed: true }, {}, {}, {}]); // crosses tick 300 shrink
+  for (let i = 0; i < 20; i++) Sim.step(s, idle);
+  const snap = Sim.snapshot(s);
+  assert.equal(snap.players[0].alive, false);
+  assert.equal(snap.players[0].charging, false);
+  assert.equal(snap.players[0].chargePower, 0);
+  assert.ok(snap.ball.holder !== null && snap.players[snap.ball.holder].alive);
+});
+
+test('mid-flight shrink updates redirected target height and converges ball radius', () => {
+  const s = Sim.start(Sim.createGame({ seed: 42, durationSec: 10, players: 4, humans: 4, botsFill: false }));
+  const idle = [{ pressed: false }, { pressed: false }, { pressed: false }, { pressed: false }];
+  s.players[0].score = 5;
+  s.players[1].score = 5;
+  s.players[2].score = 2;
+  s.players[3].score = 0;
+  // Pass P0 -> P1 cleanly first.
+  Sim.step(s, [{ pressed: true }, {}, {}, {}]);
+  Sim.step(s, idle);
+  while (s.tick < s.ball.arriveTick) Sim.step(s, idle);
+  Sim.step(s, [{}, { pressed: true }, {}, {}]);
+  for (let i = 0; i < 5; i++) Sim.step(s, idle);
+  assert.equal(s.ball.holder, 1);
+  // Advance past stage-1 shrink (tick 300 eliminates P3, ringRadius -> 8).
+  while (s.tick < 430) Sim.step(s, idle);
+  for (let i = 0; i < 4; i++) Sim.step(s, [{}, { pressed: true }, {}, {}]);
+  Sim.step(s, idle); // P1 throws to P2 (layer 2), arrives after stage-2 shrink (tick 450).
+  assert.equal(s.ball.target, 2);
+  while (s.tick < s.ball.arriveTick) Sim.step(s, idle);
+  assert.equal(s.ball.target, 0); // redirected to P0 (layer 0)
+  assert.equal(s.ball.toHeight, s.players[0].height + 0.4);
+  assert.ok(Math.abs(s.ball.height - (s.players[0].height + 0.4)) < 1e-6);
+  assert.ok(Math.abs(s.ball.radius - s.ringRadius) < 1e-6);
+  // Exact-timing press by redirected target P0 should score perfect.
+  Sim.step(s, [{ pressed: true }, {}, {}, {}]);
+  for (let i = 0; i < 5; i++) Sim.step(s, idle);
+  assert.equal(s.lastJudgement.kind, 'perfect');
+  assert.ok(s.lastJudgement.closestApproach <= 0.6);
 });
 
 

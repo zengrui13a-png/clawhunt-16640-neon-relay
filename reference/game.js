@@ -42,7 +42,7 @@
     seed: intParam('seed'),
     durationSec: intParam('duration'),
     players: intParam('players'),
-    humans: botsOff ? (intParam('players') || 4) : intParam('humans'),
+    humans: botsOff ? undefined : intParam('humans'),
     botsFill: !botsOff
   });
   NeonRelaySim.start(state);
@@ -56,9 +56,13 @@
 
   /* ---------------- input ---------------- */
   var held = [false, false, false, false];
+  var zonePointers = [];
   var testDrive = false; // latched by stepOnce; cleared on restart/resume
 
-  function clearHeld() { held = [false, false, false, false]; }
+  function clearHeld() {
+    held = [false, false, false, false];
+    zonePointers.forEach(function (set) { if (set) set.clear(); });
+  }
 
   addEventListener('keydown', function (e) {
     if (e.repeat) return; // holding a key never retriggers
@@ -87,6 +91,7 @@
       if (hint) hint.textContent = 'bot';
     }
     var pointers = new Set();
+    zonePointers[id] = pointers;
     zone.addEventListener('pointerdown', function (e) {
       pointers.add(e.pointerId);
       held[id] = true;
@@ -106,7 +111,8 @@
   document.getElementById('restart').addEventListener('click', restartGame);
 
   // 1-click player mode switcher (preserves seed/duration query params).
-  var activeMode = botsOff
+  var allHumans = state.players.every(function (p) { return !p.bot; });
+  var activeMode = allHumans
     ? (state.players.length + 'p')
     : (state.config.humans === 1 && state.players.length === 4 ? '1p-bots' : null);
   document.querySelectorAll('#mode-switch .mode-btn').forEach(function (btn) {
@@ -214,8 +220,11 @@
     rankingSignature = null;
     judgementEl.className = '';
     judgementEl.textContent = '';
+    delete judgementEl.dataset.kind;
+    delete judgementEl.dataset.player;
     bannerEl.className = '';
     bannerEl.textContent = '';
+    delete bannerEl.dataset.eventType;
   }
 
   function eventText(ev, snap) {
@@ -275,13 +284,13 @@
       ref.combo.classList.toggle('hot', p.combo >= 3);
       ref.status.textContent = p.alive ? 'Alive' : 'Eliminated';
       ref.card.classList.toggle('has-ball', snap.ball.holder === p.id);
-      ref.card.classList.toggle('charging', p.charging);
+      ref.card.classList.toggle('charging', p.alive && p.charging);
       ref.card.classList.toggle('eliminated', !p.alive);
       ref.card.dataset.score = String(p.score);
       ref.card.dataset.combo = String(p.combo);
       ref.card.dataset.alive = String(p.alive);
       ref.card.dataset.holder = String(snap.ball.holder === p.id);
-      if (p.charging) charging = p;
+      if (p.alive && p.charging) charging = p;
       var zone = zoneEls[p.id];
       if (zone) zone.classList.toggle('held', !!held[p.id]);
     });

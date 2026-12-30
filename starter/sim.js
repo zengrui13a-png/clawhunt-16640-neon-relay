@@ -39,13 +39,16 @@
   function normalizeConfig(config) {
     config = config || {};
     var players = clampInt(config.players, 2, 4, CONFIG_DEFAULTS.players);
-    var humans = clampInt(config.humans, 0, players, Math.min(CONFIG_DEFAULTS.humans, players));
+    var botsFill = config.botsFill !== false;
+    var humans = botsFill
+      ? clampInt(config.humans, 0, players, Math.min(CONFIG_DEFAULTS.humans, players))
+      : players;
     return {
       seed: (Number.isInteger(config.seed) ? config.seed : CONFIG_DEFAULTS.seed) >>> 0,
       durationSec: clampInt(config.durationSec, 3, 600, CONFIG_DEFAULTS.durationSec),
       players: players,
       humans: humans,
-      botsFill: config.botsFill !== false,
+      botsFill: botsFill,
       graceTicks: clampInt(config.graceTicks, 0, 12, GRACE_TICKS)
     };
   }

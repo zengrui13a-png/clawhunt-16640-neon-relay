@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-30T03:25:39.370Z",
+  "generatedAt": "2026-12-30T03:50:59.083Z",
   "tool": "tools/stability.mjs",
   "scope": "headless sim only (reference/sim.js, bots fill 4 seats); no rendering",
   "node": "v24.14.1",
@@ -40,28 +40,28 @@
     "seed42SnapshotSha256": "b513e5e5cfaea24a4c28df5e486c83f04b9383145c0b83390b5126689f38b098",
     "winnerDistribution": {
       "player1": 6,
-      "player2": 7,
-      "player3": 5,
-      "tie": 2
+      "tie": 2,
+      "player3": 6,
+      "player2": 6
     },
-    "avgTotalScore": 147.2,
-    "avgCatches": 45.15,
+    "avgTotalScore": 156.9,
+    "avgCatches": 47.45,
     "avgIntercepts": 0,
     "avgRescues": 0,
-    "avgBestCombo": 15.25,
+    "avgBestCombo": 16.25,
     "totalEventCounts": {
       "start": 20,
-      "throw": 920,
-      "perfect": 445,
-      "catch": 458,
+      "throw": 968,
+      "perfect": 469,
+      "catch": 480,
       "pulse": 88,
       "speed": 80,
       "eliminate": 40,
       "settlement": 20,
-      "drop": 14,
-      "pulse-hit": 6
+      "drop": 15,
+      "pulse-hit": 5
     },
-    "totalWallMs": 150.1
+    "totalWallMs": 149
   },
   "games": [
     {
@@ -106,7 +106,7 @@
         "settlement": 1
       },
       "snapshotSha256": "b513e5e5cfaea24a4c28df5e486c83f04b9383145c0b83390b5126689f38b098",
-      "wallMs": 17.9,
+      "wallMs": 18.5,
       "pass": true,
       "failures": []
     },
@@ -152,7 +152,7 @@
         "settlement": 1
       },
       "snapshotSha256": "b513e5e5cfaea24a4c28df5e486c83f04b9383145c0b83390b5126689f38b098",
-      "wallMs": 8.1,
+      "wallMs": 8.6,
       "pass": true,
       "failures": []
     },
@@ -163,23 +163,23 @@
       "ticks": 3600,
       "settleTick": 3600,
       "phase": "settlement",
-      "winner": 2,
+      "winner": null,
       "scores": [
-        14,
-        13,
-        21,
-        15
+        11,
+        63,
+        63,
+        26
       ],
       "alive": [
         false,
-        false,
         true,
-        true
+        true,
+        false
       ],
-      "catches": 23,
+      "catches": 46,
       "intercepts": 0,
       "rescues": 0,
-      "bestCombo": 6,
+      "bestCombo": 16,
       "ringSequence": [
         10,
         8,
@@ -189,17 +189,17 @@
       "rngCalls": 13,
       "eventCounts": {
         "start": 1,
-        "throw": 24,
-        "catch": 7,
-        "perfect": 16,
+        "throw": 48,
+        "catch": 17,
+        "perfect": 29,
         "pulse": 4,
         "speed": 4,
         "drop": 1,
         "eliminate": 2,
         "settlement": 1
       },
-      "snapshotSha256": "63a50236ce246e7759242e5fd13113681e8a5cd8babf78bbdda951bc62b9c56f",
-      "wallMs": 7.4,
+      "snapshotSha256": "2cf10501dfc0a6d919c4673463f0354071dc8e8cf5af9fe214d8ce861ff7ae1e",
+      "wallMs": 7.8,
       "pass": true,
       "failures": []
     },
@@ -246,7 +246,7 @@
         "settlement": 1
       },
       "snapshotSha256": "83f148e8d641ab694612d4262f34f47174a38a2ede0a590567923feae0bdc759",
-      "wallMs": 7.4,
+      "wallMs": 7.3,
       "pass": true,
       "failures": []
     },
@@ -339,8 +339,8 @@
         "drop": 1,
         "settlement": 1
       },
-      "snapshotSha256": "e92699d017a1475dfd1c0efeb42bf701ca4e91cf1440eda8271247238ed0354e",
-      "wallMs": 6.9,
+      "snapshotSha256": "96867d3586f18f704524bd6ba128b27606f6ec9d03daf48a6a49a1dfaca89677",
+      "wallMs": 6.8,
       "pass": true,
       "failures": []
     },
@@ -387,7 +387,7 @@
         "settlement": 1
       },
       "snapshotSha256": "7b085cd2637a26ca924c4f7250d18d864682ef4c937f9736bdec7e8da3327f00",
-      "wallMs": 7.6,
+      "wallMs": 6.8,
       "pass": true,
       "failures": []
     },
@@ -433,8 +433,8 @@
         "eliminate": 2,
         "settlement": 1
       },
-      "snapshotSha256": "4b5f6946f0ce4a720f01c8b30d2cb2a0e2e0324ca4b6dcd5df85c24fc5dd3cc2",
-      "wallMs": 7.9,
+      "snapshotSha256": "d7d2dc0bc176fc517d3001ea63f05b53f358c2acf1f8820434a51dc7c9784adc",
+      "wallMs": 7.3,
       "pass": true,
       "failures": []
     },
@@ -481,7 +481,7 @@
         "settlement": 1
       },
       "snapshotSha256": "4d3136b3de87455185d66c9528854a38eeca9a78ace023075ad5f604d5d065ba",
-      "wallMs": 6.8,
+      "wallMs": 6.9,
       "pass": true,
       "failures": []
     },
@@ -527,7 +527,7 @@
         "settlement": 1
       },
       "snapshotSha256": "bee370c0b98a6e23bd973e1250324cd3bcbf9a0e11078b404e3c6aacaf70dcbe",
-      "wallMs": 7.7,
+      "wallMs": 6.3,
       "pass": true,
       "failures": []
     },
@@ -574,7 +574,7 @@
         "settlement": 1
       },
       "snapshotSha256": "cef4cc4bfd5b7a02d2d6fec48881421493139439f9d18cc4ca37116413545b05",
-      "wallMs": 7.8,
+      "wallMs": 7.3,
       "pass": true,
       "failures": []
     },
@@ -631,23 +631,23 @@
       "ticks": 3600,
       "settleTick": 3600,
       "phase": "settlement",
-      "winner": null,
+      "winner": 3,
       "scores": [
-        19,
-        16,
-        17,
-        19
+        26,
+        15,
+        61,
+        63
       ],
       "alive": [
+        false,
+        false,
         true,
-        false,
-        false,
         true
       ],
-      "catches": 25,
+      "catches": 48,
       "intercepts": 0,
       "rescues": 0,
-      "bestCombo": 6,
+      "bestCombo": 16,
       "ringSequence": [
         10,
         8,
@@ -657,17 +657,17 @@
       "rngCalls": 15,
       "eventCounts": {
         "start": 1,
-        "throw": 25,
-        "perfect": 17,
-        "catch": 8,
+        "throw": 49,
+        "perfect": 28,
+        "catch": 20,
         "pulse": 5,
         "speed": 4,
         "eliminate": 2,
-        "pulse-hit": 1,
+        "drop": 1,
         "settlement": 1
       },
-      "snapshotSha256": "fd8deb0fbacb35dd9f4dfedb776f3306d33134baaa796d6094af41746147b71c",
-      "wallMs": 5.6,
+      "snapshotSha256": "23143986e339a9908ed533e0f75f92b3e46bd1b36cdb4f5ab2fdb592ff55911f",
+      "wallMs": 6.1,
       "pass": true,
       "failures": []
     },
@@ -714,7 +714,7 @@
         "settlement": 1
       },
       "snapshotSha256": "34f1d5435d6464237d34e5e1eb4c1993ae4850b27320a8751c3dfac18974b657",
-      "wallMs": 6.8,
+      "wallMs": 6.4,
       "pass": true,
       "failures": []
     },
@@ -760,7 +760,7 @@
         "settlement": 1
       },
       "snapshotSha256": "42959cc02cb5eba4197efd6895355dbee1d5cb9cee705c7087cba326bf454147",
-      "wallMs": 5.7,
+      "wallMs": 6.2,
       "pass": true,
       "failures": []
     },
@@ -806,8 +806,8 @@
         "drop": 1,
         "settlement": 1
       },
-      "snapshotSha256": "69c56958002336271063ac90083ff7476abd53408ed64616a681c8cfca57a0a4",
-      "wallMs": 6,
+      "snapshotSha256": "abfe34a285d60789c1ac6825680b2bdf65520bf888e7b3fb9cebc8a829a41047",
+      "wallMs": 5.9,
       "pass": true,
       "failures": []
     },
@@ -854,8 +854,8 @@
         "eliminate": 2,
         "settlement": 1
       },
-      "snapshotSha256": "004a22db2473b89fbc8ac87940b7b4708a4e5d758bb50b7367a9d22b20c6c7b3",
-      "wallMs": 5.8,
+      "snapshotSha256": "3aa61d1af4ce188c25684e22bf6d777f6b44db7176b98f66aa8a5e64d3aac358",
+      "wallMs": 6,
       "pass": true,
       "failures": []
     },
@@ -901,7 +901,7 @@
         "settlement": 1
       },
       "snapshotSha256": "ec61005b1d35ad6547edf5072264d781b0cadc49d8588450e8723973de4723d9",
-      "wallMs": 6.2,
+      "wallMs": 5.9,
       "pass": true,
       "failures": []
     },
@@ -948,7 +948,7 @@
         "settlement": 1
       },
       "snapshotSha256": "c2a6d5603c2ea1abe8416060dc37cffba85c0782acafad1cf36aba9c0b236609",
-      "wallMs": 5.7,
+      "wallMs": 6.1,
       "pass": true,
       "failures": []
     },
@@ -995,7 +995,7 @@
         "drop": 1,
         "settlement": 1
       },
-      "snapshotSha256": "e8725c16c1bd90b840bdbb607cb4b6fa51e789c3cbf74c5a93c55fa4b286708a",
+      "snapshotSha256": "fb7b570eb109512cc1baef36f858233d6431973f7721e7a037eb19124523c52b",
       "wallMs": 9.6,
       "pass": true,
       "failures": []

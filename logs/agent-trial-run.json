@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-30T02:45:36.348Z",
+  "generatedAt": "2026-12-30T03:51:14.819Z",
   "method": "real Chromium browser + physical keyboard events + read-only __GAME_STATE__ (no test hook)",
   "engineVersion": "2.25.0",
   "phase": "settlement",
@@ -64,8 +64,8 @@
     ],
     "pauseCheck": {
       "ok": true,
-      "pausedTick": 90,
-      "after250msTick": 90
+      "pausedTick": 93,
+      "after250msTick": 93
     },
     "inputLocked": true,
     "restartOk": true,
@@ -94,8 +94,8 @@
     ],
     "interceptDetail": {
       "player": 3,
-      "dtTicks": -3,
-      "closestApproach": 0.4253,
+      "dtTicks": 0,
+      "closestApproach": 0.4,
       "playerLayer": 1,
       "targetLayer": 1
     },
@@ -111,7 +111,7 @@
         "launched": {
           "flying": true,
           "overload": false,
-          "power": 17,
+          "power": 18,
           "target": 1,
           "tick": 20,
           "arriveTick": 65
@@ -119,8 +119,8 @@
         "lastJudgement": {
           "player": 3,
           "kind": "intercept",
-          "dtTicks": -3,
-          "closestApproach": 0.425,
+          "dtTicks": 0,
+          "closestApproach": 0.4,
           "blocked": false,
           "overload": false
         }
@@ -134,8 +134,8 @@
           "overload": true,
           "power": 100,
           "target": 0,
-          "tick": 146,
-          "arriveTick": 163
+          "tick": 148,
+          "arriveTick": 165
         },
         "lastJudgement": {
           "player": 1,

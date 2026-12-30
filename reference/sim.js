@@ -60,13 +60,16 @@
   function normalizeConfig(config) {
     config = config || {};
     var players = clampInt(config.players, 2, 4, CONFIG_DEFAULTS.players);
-    var humans = clampInt(config.humans, 0, players, Math.min(CONFIG_DEFAULTS.humans, players));
+    var botsFill = config.botsFill !== false;
+    var humans = botsFill
+      ? clampInt(config.humans, 0, players, Math.min(CONFIG_DEFAULTS.humans, players))
+      : players;
     return {
       seed: (Number.isInteger(config.seed) ? config.seed : CONFIG_DEFAULTS.seed) >>> 0,
       durationSec: clampInt(config.durationSec, 3, 600, CONFIG_DEFAULTS.durationSec),
       players: players,
       humans: humans,
-      botsFill: config.botsFill !== false,
+      botsFill: botsFill,
       graceTicks: clampInt(config.graceTicks, 0, 12, GRACE_TICKS)
     };
   }
@@ -343,9 +346,13 @@
     state.pendingAttempts = [];
     state.graceDeadlineTick = -1;
     if (!attempts.length) return;
-    var scoring = attempts.filter(function (a) { return a.kind !== 'miss'; });
+    var aliveAttempts = attempts.filter(function (a) {
+      return state.players[a.player] && state.players[a.player].alive;
+    });
+    if (!aliveAttempts.length) return;
+    var scoring = aliveAttempts.filter(function (a) { return a.kind !== 'miss'; });
     if (!scoring.length) {
-      state.lastJudgement = attempts[attempts.length - 1];
+      state.lastJudgement = aliveAttempts[aliveAttempts.length - 1];
       return; // ball keeps flying; drop handled at arrival deadline
     }
     scoring.sort(function (a, b) {
@@ -410,10 +417,20 @@
       })[0];
       lowest.alive = false;
       lowest.combo = 0;
+      lowest.chargeStartTick = -1;
+      lowest.held = false;
+      if (state.pendingAttempts.length) {
+        state.pendingAttempts = state.pendingAttempts.filter(function (a) {
+          return a.player !== lowest.id;
+        });
+        if (!state.pendingAttempts.length) state.graceDeadlineTick = -1;
+      }
       pushEvent(state, 'eliminate', { player: lowest.id, stage: stage, ringRadius: state.ringRadius });
       if (state.ball.holder === lowest.id) dropBall(state);
       if (state.ball.flying && state.ball.target === lowest.id) {
-        state.ball.target = nextAliveAfter(state, lowest.id);
+        var newTarget = nextAliveAfter(state, lowest.id);
+        state.ball.target = newTarget;
+        state.ball.toHeight = state.players[newTarget].height + 0.4;
       }
     } else {
       pushEvent(state, 'shrink', { stage: stage, ringRadius: state.ringRadius });
@@ -470,10 +487,11 @@
       var fromAngle = state.ball._startAngle !== undefined ? state.ball._startAngle : startAngle;
       var wideAngle = state.ball.overload ? 15000 * t : 0;
       state.ball.angle = normAngle(fromAngle + angleDiff(targetAngle, fromAngle) * t + wideAngle);
-      if (state.ball.overload) {
-        state.ball.radius = (state.ball.launchRadius || state.ringRadius) +
-          Math.sin(t * Math.PI) * 2.0 + 1.2 * t;
-      }
+      var lr = state.ball.launchRadius !== undefined ? state.ball.launchRadius : state.ringRadius;
+      var baseRadius = lr + (state.ringRadius - lr) * t;
+      state.ball.radius = state.ball.overload
+        ? baseRadius + Math.sin(t * Math.PI) * 2.0 + 1.2 * t
+        : baseRadius;
       state.ball.height = state.ball.fromHeight +
         (state.ball.toHeight - state.ball.fromHeight) * t +
         Math.sin(t * Math.PI) * (0.25 + state.ball.power / 400);

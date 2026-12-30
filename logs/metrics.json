@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-30T03:25:56.080Z",
+  "generatedAt": "2026-12-30T03:50:11.473Z",
   "environment": {
     "node": "v24.14.1",
     "playwright": "1.66.1",
@@ -36,7 +36,7 @@
     {
       "name": "node sim unit tests",
       "ok": true,
-      "detail": "18/18 pass, 0 fail"
+      "detail": "21/21 pass, 0 fail"
     },
     {
       "name": "playwright installed",
@@ -46,7 +46,7 @@
     {
       "name": "static server",
       "ok": true,
-      "detail": "http://127.0.0.1:57475"
+      "detail": "http://127.0.0.1:54357"
     },
     {
       "name": "playwright 16/16",
@@ -94,9 +94,9 @@
     }
   },
   "simTests": {
-    "pass": 18,
+    "pass": 21,
     "fail": 0,
-    "total": 18,
+    "total": 21,
     "exitCode": 0,
     "ok": true
   },
