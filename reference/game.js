@@ -106,7 +106,9 @@
   document.getElementById('restart').addEventListener('click', restartGame);
 
   // 1-click player mode switcher (preserves seed/duration query params).
-  var activeMode = botsOff ? (state.players.length + 'p') : '1p-bots';
+  var activeMode = botsOff
+    ? (state.players.length + 'p')
+    : (state.config.humans === 1 && state.players.length === 4 ? '1p-bots' : null);
   document.querySelectorAll('#mode-switch .mode-btn').forEach(function (btn) {
     var m = btn.dataset.mode;
     if (m === activeMode) btn.classList.add('active');

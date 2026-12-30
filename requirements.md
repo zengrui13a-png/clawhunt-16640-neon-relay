@@ -96,8 +96,8 @@ URL 参数：`seed`（整数，uint32 回绕；缺省/非法为新序列）、
 | 15 | 离线零外联：外部请求 0、console.error 0、pageerror 0 | R5 |
 | 16 | HUD 分数/计时与 `__GAME_STATE__` 一致，引擎 v2.x | R5 |
 
-状态（2026-12-30 浏览器实测与终版加固）：Node 单测 17/17（含同 XZ
-异层 Miss、脉冲遮挡、过载传球真实偏离环轨轨迹）；vendor 已入包并由
+状态（2026-12-30 浏览器实测与终版加固）：Node 单测 18/18（含同 XZ
+异层 Miss、脉冲遮挡、过载传球真实偏离环轨轨迹、50ms 宽限期同玩家连按去重）；vendor 已入包并由
 `.gitattributes` 保护跨平台哈希；干净 `npm ci` 后 Playwright 真跑
 **16/16 PASS**（Chromium/SwiftShader，含非黑屏像素校验、console.error=0、
 pageerror=0、外联=0），`tools/verify.mjs` exit 0；独立浏览器 Agent 试玩

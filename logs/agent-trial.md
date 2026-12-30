@@ -20,7 +20,7 @@ NO test hook):
 Environment: Chromium (SwiftShader), 1280×720, PlayCanvas `2.25.0`,
 `external=0`, `consoleErrors=0`, `pageErrors=0`. Raw JSON:
 `logs/agent-trial-run.json`. Supplementary executable evidence:
-`npm run verify` (16/16 Playwright PASS, 17/17 Node sim tests,
+`npm run verify` (16/16 Playwright PASS, 18/18 Node sim tests,
 20/20 stability, `logs/three-states.md` PASS).
 
 | ID | Score | Basis |

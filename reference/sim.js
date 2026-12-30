@@ -351,6 +351,14 @@
     scoring.sort(function (a, b) {
       return (a.closestApproach - b.closestApproach) || (a.player - b.player);
     });
+    // Defense-in-depth: keep at most one scoring attempt per player so a
+    // player can never tie with themselves inside a grace window.
+    var seenPlayers = {};
+    scoring = scoring.filter(function (a) {
+      if (seenPlayers[a.player]) return false;
+      seenPlayers[a.player] = true;
+      return true;
+    });
     var best = scoring[0];
     var tied = scoring.filter(function (a) {
       return Math.abs(a.closestApproach - best.closestApproach) < 1e-9 && a.kind === best.kind;
@@ -486,10 +494,15 @@
         if (state.ball.holder === p.id) {
           p.chargeStartTick = state.tick;
         } else if (state.ball.flying) {
-          var detail = judgeAttempt(state, p);
-          state.pendingAttempts.push(detail);
-          if (state.graceDeadlineTick < 0) {
-            state.graceDeadlineTick = state.tick + state.config.graceTicks;
+          var alreadyQueued = state.pendingAttempts.some(function (a) {
+            return a.player === p.id;
+          });
+          if (!alreadyQueued) {
+            var detail = judgeAttempt(state, p);
+            state.pendingAttempts.push(detail);
+            if (state.graceDeadlineTick < 0) {
+              state.graceDeadlineTick = state.tick + state.config.graceTicks;
+            }
           }
         }
       }

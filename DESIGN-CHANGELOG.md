@@ -66,3 +66,9 @@
   errors without giving away `reference/sim.js` logic). Added a 1-click
   HUD mode switcher (`1P+Bots` / `2P` / `3P` / `4P`) in
   `reference/index.html` and `reference/game.js`.
+- 2026-12-30: Adversarial bug-hunt fixes. Fixed grace-window
+  self-tie/double-score bug in `reference/sim.js` (per-player dedup in
+  `step()` and `resolveAttempts()`, regression test #18, suite 18/18).
+  Fixed `reference/game.js` mode-switch highlight for custom
+  `humans`/`players` mixes (`1P+Bots` active only when `humans=1` and
+  `players=4`). Passed `?bots=0` through in `starter/game.js`.

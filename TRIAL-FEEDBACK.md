@@ -67,8 +67,8 @@ read-only `window.__GAME_STATE__()` only (no test hook):
   (`dtTicks=-3`, `closestApproach=0.4253`, same layer 1) and overload
   `rescue` (`power=100`, `dtTicks=-7`, `closestApproach=0.4997`).
 All four judgement kinds observed directly in browser (`10/10`),
-Node unit tests 17/17, external/console/page errors all 0
-(`logs/agent-trial-run.json`).
+Node unit tests 18/18 (incl. grace double-press dedup regression),
+external/console/page errors all 0 (`logs/agent-trial-run.json`).
 
 Note on bot behaviour: the rule bots play a conservative pass/catch
 strategy and do not actively overload, intercept or rescue

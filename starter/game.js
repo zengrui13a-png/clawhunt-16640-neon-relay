@@ -11,11 +11,13 @@
     var v = params.get(name);
     return v !== null && /^-?\d+$/.test(v) ? parseInt(v, 10) : undefined;
   }
+  var botsOff = params.get('bots') === '0';
   var state = NeonRelaySim.createGame({
     seed: intParam('seed'),
     durationSec: intParam('duration'),
     players: intParam('players'),
-    humans: intParam('humans')
+    humans: botsOff ? (intParam('players') || 4) : intParam('humans'),
+    botsFill: !botsOff
   });
 
   window.__GAME_STATE__ = function () {

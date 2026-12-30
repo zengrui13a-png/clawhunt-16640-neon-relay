@@ -56,3 +56,7 @@
 - 2026-12-30: Final refinement round. Converted `starter/sim.js` to a
   clean frozen-API stub (no reference logic leaked) and added a 1-click
   HUD mode switcher (`1P+Bots` / `2P` / `3P` / `4P`) to `reference/`.
+- 2026-12-30: Adversarial bug-hunt round. Fixed grace-window
+  same-player double-press self-tie/double-score (`reference/sim.js` +
+  regression test #18, 18/18), custom `humans=2` mode-button highlight
+  (`reference/game.js`), and `?bots=0` forwarding (`starter/game.js`).

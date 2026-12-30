@@ -6,7 +6,7 @@ historical rounds inside `agent-trial.md` are labelled superseded.
 
 | File | Status | Source |
 |------|--------|--------|
-| `metrics.json` | **Present — verify gate PASS**: Playwright 16/16 (incl. non-black rendered frame pixel check), Node unit tests 17/17, vendor SHA-256 match, external=0, console=0, page=0, engine 2.25.0, exit 0 | `npm run verify` (`tools/verify.mjs`) |
+| `metrics.json` | **Present — verify gate PASS**: Playwright 16/16 (incl. non-black rendered frame pixel check), Node unit tests 18/18, vendor SHA-256 match, external=0, console=0, page=0, engine 2.25.0, exit 0 | `npm run verify` (`tools/verify.mjs`) |
 | `playwright-report.json` | **Present** — raw Playwright JSON report, 16/16 passed (host absolute paths rewritten cross-platform on write) | `npm run verify` |
 | `playwright-output.log` | **Present** — verify gate log: every check PASS, 16/16 | `npm run verify` |
 | `three-states.md` | **Present — pattern PASS**: starter 0/16 FAIL / partial 14/16 FAIL (reference with 50 ms grace + shrink elimination deliberately broken; fails exactly assertions 07 and 11) / reference 16/16 PASS | `npm run three-states` (`tools/run-three-states.mjs`) |

@@ -277,3 +277,20 @@ test('overload throw genuinely flies wide outside ring and off target angle', ()
   assert.ok(overEndAngleDiff >= 10000, `overload arrival angle diff ${overEndAngleDiff} should deviate >=10 deg`);
 });
 
+test('grace window double-press by same player cannot self-tie or double-score', () => {
+  const s = Sim.start(Sim.createGame({ seed: 42, durationSec: 60, humans: 4, botsFill: false }));
+  for (let i = 0; i < 30; i++) Sim.step(s, [{ pressed: true }, {}, {}, {}]);
+  Sim.step(s, [{ pressed: false }, {}, {}, {}]);
+  while (s.tick < s.ball.arriveTick - 1) Sim.step(s, [{}, {}, {}, {}]);
+  // Target P2 presses at arriveTick, releases at +1, presses AGAIN at +2 (inside 3-tick grace).
+  Sim.step(s, [{}, { pressed: true }, {}, {}]);
+  Sim.step(s, [{}, { pressed: false }, {}, {}]);
+  Sim.step(s, [{}, { pressed: true }, {}, {}]);
+  Sim.step(s, [{}, { pressed: false }, {}, {}]);
+  assert.equal(s.players[1].score, 3);
+  assert.equal(s.players[1].catches, 1);
+  assert.equal(s.players[1].combo, 1);
+  assert.deepEqual(s.lastJudgement.tiedPlayers, [1]);
+});
+
+
