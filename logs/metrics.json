@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-30T00:49:49.279Z",
+  "generatedAt": "2026-12-30T02:07:58.970Z",
   "environment": {
     "node": "v24.22.1",
     "playwright": "1.66.1",
@@ -46,7 +46,7 @@
     {
       "name": "static server",
       "ok": true,
-      "detail": "http://127.0.0.1:39493"
+      "detail": "http://127.0.0.1:37155"
     },
     {
       "name": "playwright 16/16",

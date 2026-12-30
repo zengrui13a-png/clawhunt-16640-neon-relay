@@ -1,12 +1,18 @@
 // Three-state discrimination runner: starter FAIL / partial FAIL /
 // reference PASS. Proves the verifier cannot be satisfied by the starter
-// skeleton or by merely flipping `implemented` to true.
+// skeleton or by a nearly-complete build with core mechanisms broken.
 //
 //   starter   — unmodified package, suite against /starter/
 //               (implemented:false, no test hook, no gameplay wiring)
-//   partial   — temp copy of starter with `implemented: false` flipped to
-//               true and nothing else changed, suite against /starter/
-//               (the classic cheat: must still FAIL on missing hook/gameplay)
+//   partial   — temp copy of the reference with two core mechanisms
+//               deliberately broken in reference/sim.js: the 50 ms
+//               same-press grace window removed (GRACE_TICKS 3 -> 0)
+//               and shrink elimination disabled (maybeShrink stage
+//               pinned to 0, ring stays 10). Everything else —
+//               rendering, test hook, bots, settlement — is the real
+//               reference, so the suite should pass most assertions
+//               and fail exactly the grace (07) and shrink (11) ones:
+//               partial credit, gate still FAIL.
 //   reference — unmodified package, suite against /reference/ (must PASS)
 //
 // Each state runs the full tools/verify.mjs gate in its own temp copy
@@ -31,7 +37,7 @@ const workBase = mkdtempSync(join(tmpdir(), 'neon-relay-three-states-'));
 
 const STATES = [
   { name: 'starter', target: 'starter', expectedPass: false, patch: null },
-  { name: 'partial', target: 'starter', expectedPass: false, patch: 'implemented-flip' },
+  { name: 'partial', target: 'reference', expectedPass: false, patch: 'break-grace-and-shrink' },
   { name: 'reference', target: 'reference', expectedPass: true, patch: null },
 ];
 
@@ -70,14 +76,25 @@ for (const [i, state] of STATES.entries()) {
   };
   try {
     copyPackage(dest);
-    if (state.patch === 'implemented-flip') {
-      const gamePath = join(dest, 'starter/game.js');
-      const before = readFileSync(gamePath, 'utf8');
-      const after = before.replace(/implemented:\s*false/, 'implemented: true');
+    if (state.patch === 'break-grace-and-shrink') {
+      const simPath = join(dest, 'reference/sim.js');
+      const before = readFileSync(simPath, 'utf8');
+      let after = before.replace(
+        'var GRACE_TICKS = 3; // 50 ms at 60 Hz',
+        'var GRACE_TICKS = 0; // PARTIAL STATE: 50 ms grace window removed',
+      );
       if (after === before) {
-        throw new Error('partial patch failed: `implemented: false` not found in starter/game.js');
+        throw new Error('partial patch failed: GRACE_TICKS line not found in reference/sim.js');
       }
-      writeFileSync(gamePath, after);
+      const beforeShrink = after;
+      after = after.replace(
+        'var stage = frac >= 0.75 ? 2 : frac >= 0.5 ? 1 : 0;',
+        'var stage = 0; // PARTIAL STATE: shrink elimination disabled',
+      );
+      if (after === beforeShrink) {
+        throw new Error('partial patch failed: maybeShrink stage line not found in reference/sim.js');
+      }
+      writeFileSync(simPath, after);
     }
     const run = spawnSync(process.execPath, ['tools/verify.mjs', '--target', state.target], {
       cwd: dest,
@@ -116,9 +133,13 @@ const md = [
   `Generated: ${new Date().toISOString()}`,
   '',
   'Method: each state ran the full `tools/verify.mjs` gate in a temp copy of',
-  'the package (node_modules symlinked when present). `partial` is the starter',
-  'with only `implemented: false` flipped to `true` in `starter/game.js` —',
-  'no gameplay wiring, no `__NEON_RELAY_TEST__` hook — and must still fail.',
+  'the package (node_modules symlinked when present). `partial` is the real',
+  'reference with two core mechanisms deliberately broken in',
+  '`reference/sim.js`: the 50 ms same-press grace window removed',
+  '(`GRACE_TICKS` 3 -> 0) and shrink elimination disabled (ring pinned',
+  'at radius 10). It should pass most assertions and fail the grace (07)',
+  'and shrink (11) ones — partial credit, but the gate must still FAIL,',
+  'which is what proves the suite discriminates a nearly-complete build.',
   '',
   '| State | Target | Expected | Observed | Verify exit | Playwright | Matches |',
   '|-------|--------|----------|----------|-------------|------------|---------|',

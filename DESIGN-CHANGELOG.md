@@ -21,10 +21,11 @@
   catch (held-latch interaction). Fixed in sim the same day (bot
   releases for one tick after becoming holder, plus deterministic
   per-flight catch-timing offset; regression test added, Node suite
-  14/14, stability re-run sustained rally throw=945/catch=429).
+  14/14 at that point, stability re-run sustained rally
+  throw=945/perfect=504/catch=429 — that round's numbers).
   Vendor engine copy was pending at that point (landed later same day).
-- 2026-12-30: Browser-verification round (Gemini re-review hard
-  conditions). Ray judgement made genuinely 3D: seats on deck layers
+- 2026-12-30: Browser-verification round (independent re-review
+  hard conditions). Ray judgement made genuinely 3D: seats on deck layers
   0/1/2/1, catch ray cast horizontally at the attempter's layer height
   (same-XZ different-layer miss unit-tested), obstacle-pulse sector
   occludes catch rays (`blockedByObstacle`, unit-tested),
@@ -34,5 +35,13 @@
   2-4 human same-screen input; `?bots=0` pure-human mode added and
   grace/multi-pointer/window assertions run in it. Vendor engine in
   package with SHA-256, CDN-free, local favicon, zero-external network
-  listener hard gate. Clean `npm ci` + Playwright 16/16 PASS,
-  settlement screenshot and browser agent trial recorded in `logs/`.
+  listener hard gate. Node unit tests reached 16/16 (layer-miss and
+  pulse-occlusion cases added) and the 20-game stability run was
+  re-collected after the 3D rework: 20/20, throw=920, perfect=445,
+  catch=458, pulse=88, speed=80, eliminate=40, pulse-hit=6,
+  avgBestCombo=15.25, winners player1:6 player2:7 player3:5 tie:2,
+  seed-42 replay identical (`logs/stability-metrics.json`; the
+  earlier 945/504/429 figures belong to the pre-3D round above).
+  Clean `npm ci` + Playwright 16/16 PASS, three-state pattern PASS
+  (starter FAIL / partial FAIL / reference PASS), settlement
+  screenshot and browser agent trial (10/10) recorded in `logs/`.

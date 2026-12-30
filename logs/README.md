@@ -1,18 +1,25 @@
 # logs/ — verification evidence
 
-Status 2026-12-30 (delivery round). Evidence is only listed as present
-when the file actually exists; pending items say why.
+Status 2026-12-30 (final delivery state, browser-verified). Every
+file below exists in this package; numbers are the final run's, and
+historical rounds inside `agent-trial.md` are labelled superseded.
 
 | File | Status | Source |
 |------|--------|--------|
-| `stability-metrics.json` | **Present** — 20-game headless stability 20/20, sustained rally (throw=945, perfect=504, catch=429), seed-42 replay identical, winner distribution | `npm run stability` (`tools/stability.mjs`) |
-| `metrics.json` | **Present** — verify gate summary (honest FAIL: vendor missing, Playwright browser 0/16 in this environment) | `npm run verify` (`tools/verify.mjs`) |
-| `agent-trial.md` | **Present, headless/logic only** — logic score 5/10, R5 browser row 0/2 unmeasured; browser trial pending reviewer | stability + Node unit tests, 2026-12-30 |
-| `three-states.md` | **Present** — starter FAIL / partial FAIL as expected, reference FAIL pending vendor + Chromium; pattern not yet met | `node tools/run-three-states.mjs` |
-| `playwright-report.json` | **Present** — browser run 0/16 in this environment (no usable Chromium); reviewer to re-run | `npm run verify` |
-| `playwright-output.log` | **Present** — same as above | `npm run verify` |
-| `settlement.png` | Pending — cannot be captured until vendor engine is placed and reference renders in reviewer environment; not fabricated | Playwright run (reviewer) |
+| `metrics.json` | **Present — verify gate PASS**: Playwright 16/16, Node unit tests 16/16, vendor SHA-256 match, external=0, console=0, page=0, engine 2.25.0, exit 0 | `npm run verify` (`tools/verify.mjs`) |
+| `playwright-report.json` | **Present** — raw Playwright JSON report, 16/16 passed (local absolute paths rewritten to relative on write) | `npm run verify` |
+| `playwright-output.log` | **Present** — verify gate log: every check PASS, 16/16 | `npm run verify` |
+| `three-states.md` | **Present — pattern PASS**: starter 0/16 FAIL / partial 14/16 FAIL (reference with 50 ms grace + shrink elimination deliberately broken; fails exactly assertions 07 and 11) / reference 16/16 PASS | `npm run three-states` (`tools/run-three-states.mjs`) |
+| `agent-trial.md` | **Present — browser trial 10/10** (R1–R5, combined assertion + browser-trial evidence); earlier headless rounds kept below as superseded history | Chromium trial, 2026-12-30 |
+| `agent-trial-run.json` | **Present** — raw browser trial run: settlement reached, seat scores P1=0, P2=5, P3=2, P4=4, catch/perfect judgements, external/console/page errors all empty | `tools/agent-trial.mjs` |
+| `settlement.png` | **Present** — settlement screenshot from the browser trial (generated, ranking visible) | Playwright/Chromium run |
+| `stability-metrics.json` | **Present** — 20-game headless stability 20/20 (throw=920, perfect=445, catch=458, pulse=88, speed=80, eliminate=40, pulse-hit=6, avgBestCombo=15.25), seed-42 replay identical | `npm run stability` (`tools/stability.mjs`) |
+| `file-url-check.json` | **Present** — `file://` spot-check happened to load (engine 2.25.0, zero errors); not the promised offline mode, which is local HTTP + zero external requests | `tools/file-url-check.mjs` |
+| `keyword-scan.txt` | **Present** — keyword/CDN scan: no CDN references; remaining #16636 mentions are provenance/differentiation statements in docs only, zero in code | manual scan, 2026-12-30 |
 
-Bot-rally deadlock found 2026-12-30 was fixed (held-latch release
-1 tick + deterministic catch-timing offset) and evidence re-collected;
-see `agent-trial.md` update section.
+The bot-rally deadlock found 2026-12-30 was fixed (held-latch
+release 1 tick + deterministic catch-timing offset), the ray
+judgement was made genuinely 3D (deck layers 0/1/2/1, pulse-sector
+occlusion), the vendor engine was placed in package with SHA-256
+verified, and all evidence above was re-collected after those
+rounds. See `AI-DEVELOPMENT-LOG.md` and `DESIGN-CHANGELOG.md`.

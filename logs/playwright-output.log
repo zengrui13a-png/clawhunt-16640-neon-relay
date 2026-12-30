@@ -1,4 +1,4 @@
-Neon Relay verify — target=reference — 2026-12-30T00:49:49.279Z
+Neon Relay verify — target=reference — 2026-12-30T02:07:58.970Z
 
 PASS  required files — 18 files present
 PASS  spec contains assertions 01-16 — found [01,02,03,04,05,06,07,08,09,10,11,12,13,14,15,16]
@@ -6,7 +6,7 @@ PASS  vendor vendor/playcanvas.min.js — sha256 15b1bfec99ac… matches baselin
 PASS  vendor vendor/PLAYCANVAS-LICENSE.txt — sha256 42fa51ddd556… matches baseline
 PASS  node sim unit tests — 16/16 pass, 0 fail
 PASS  playwright installed — @playwright/test 1.66.1
-PASS  static server — http://127.0.0.1:39493
+PASS  static server — http://127.0.0.1:37155
 PASS  playwright 16/16 — 16/16 passed against target=reference
 PASS  zero external / zero console / zero page errors (assertion 15 evidence) — external=0, console=0, page=0, engineVersion=2.25.0
 
@@ -15,97 +15,97 @@ TAP version 13
 # Subtest: ray-sphere sweep: hit, miss, inside, maxDistance
 ok 1 - ray-sphere sweep: hit, miss, inside, maxDistance
   ---
-  duration_ms: 1.684349
+  duration_ms: 2.079828
   type: 'test'
   ...
 # Subtest: seed reproducibility: same seed + bot inputs => identical snapshot
 ok 2 - seed reproducibility: same seed + bot inputs => identical snapshot
   ---
-  duration_ms: 9.065066
+  duration_ms: 24.111742
   type: 'test'
   ...
 # Subtest: different seed diverges (pulse/speed schedule)
 ok 3 - different seed diverges (pulse/speed schedule)
   ---
-  duration_ms: 5.736767
+  duration_ms: 6.90919
   type: 'test'
   ...
 # Subtest: charge and throw: holder releases, ball flies to next alive player
 ok 4 - charge and throw: holder releases, ball flies to next alive player
   ---
-  duration_ms: 0.496035
+  duration_ms: 0.717646
   type: 'test'
   ...
 # Subtest: overload throw flies wide and can be rescued
 ok 5 - overload throw flies wide and can be rescued
   ---
-  duration_ms: 0.490156
+  duration_ms: 0.738738
   type: 'test'
   ...
 # Subtest: catch window boundary: press at arrival catches, late press drops
 ok 6 - catch window boundary: press at arrival catches, late press drops
   ---
-  duration_ms: 0.69903
+  duration_ms: 1.226169
   type: 'test'
   ...
 # Subtest: same-press grace: attempts within 50ms resolve together
 ok 7 - same-press grace: attempts within 50ms resolve together
   ---
-  duration_ms: 0.429615
+  duration_ms: 0.590956
   type: 'test'
   ...
 # Subtest: held latch: repeat presses do not retrigger charge
 ok 8 - held latch: repeat presses do not retrigger charge
   ---
-  duration_ms: 0.268413
+  duration_ms: 0.277136
   type: 'test'
   ...
 # Subtest: pause freezes tick; settlement locks input; restart clears scores
 ok 9 - pause freezes tick; settlement locks input; restart clears scores
   ---
-  duration_ms: 1.217749
+  duration_ms: 1.211857
   type: 'test'
   ...
 # Subtest: shrink elimination at 50% and 75% with 4 players
 ok 10 - shrink elimination at 50% and 75% with 4 players
   ---
-  duration_ms: 2.079724
+  duration_ms: 1.698016
   type: 'test'
   ...
 # Subtest: bots fill seats and a bot-only match settles with a winner or tie
 ok 11 - bots fill seats and a bot-only match settles with a winner or tie
   ---
-  duration_ms: 1.145601
+  duration_ms: 1.156264
   type: 'test'
   ...
 # Subtest: snapshot is JSON-serializable and frozen
 ok 12 - snapshot is JSON-serializable and frozen
   ---
-  duration_ms: 1.461916
+  duration_ms: 1.252068
   type: 'test'
   ...
 # Subtest: config clamping and fallback
 ok 13 - config clamping and fallback
   ---
-  duration_ms: 0.308884
+  duration_ms: 0.328874
   type: 'test'
   ...
 # Subtest: bot relay does not deadlock after a catch (held latch release)
 ok 14 - bot relay does not deadlock after a catch (held latch release)
   ---
-  duration_ms: 4.139578
+  duration_ms: 5.446636
   type: 'test'
   ...
 # Subtest: true 3D ray: same XZ, different layer misses; same layer hits
 ok 15 - true 3D ray: same XZ, different layer misses; same layer hits
   ---
-  duration_ms: 0.543386
+  duration_ms: 0.746068
   type: 'test'
   ...
 # Subtest: obstacle pulse sector blocks catch ray (occlusion)
 ok 16 - obstacle pulse sector blocks catch ray (occlusion)
   ---
-  duration_ms: 0.571919
+  duration_ms: 0.923435
   type: 'test'
   ...
 1..16
@@ -116,10 +116,10 @@ ok 16 - obstacle pulse sector blocks catch ray (occlusion)
 # cancelled 0
 # skipped 0
 # todo 0
-# duration_ms 178.286854
+# duration_ms 245.402769
 
 --- playwright ---
-Playwright @playwright/test 1.66.1 target=reference baseURL=http://127.0.0.1:39493 executable=(playwright bundled chromium)
+Playwright @playwright/test 1.66.1 target=reference baseURL=http://127.0.0.1:37155 executable=(playwright bundled chromium)
 exit code: 0
 PASS  01 charge-release pass: target is next alive player, power matches hold time [passed]
 PASS  02 catch window: press inside window catches, judgement detail exposed, early press misses [passed]

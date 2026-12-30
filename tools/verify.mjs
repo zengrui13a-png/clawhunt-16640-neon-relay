@@ -19,6 +19,7 @@ import { spawn, spawnSync } from 'node:child_process';
 import { createHash } from 'node:crypto';
 import { existsSync, mkdirSync, readdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { createServer } from 'node:net';
+import { homedir } from 'node:os';
 import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
@@ -356,11 +357,25 @@ const metrics = {
   simTests,
   playwright,
 };
+// Evidence files must not leak this machine's absolute paths (the raw
+// Playwright JSON report embeds cwd/configFile/rootDir/outputDir).
+// Rewrite the package root and cwd to '.' and the home dir to '~'
+// before anything is written to logs/.
+function sanitizePaths(text) {
+  let out = String(text);
+  for (const [abs, rel] of [[root, '.'], [process.cwd(), '.'], [homedir(), '~']]) {
+    if (abs && abs !== '/') out = out.split(abs).join(rel);
+  }
+  return out;
+}
 mkdirSync(join(root, 'logs'), { recursive: true });
-writeFileSync(join(root, 'logs/playwright-report.json'), JSON.stringify(pwReport, null, 2) + '\n');
+writeFileSync(
+  join(root, 'logs/playwright-report.json'),
+  sanitizePaths(JSON.stringify(pwReport, null, 2)) + '\n',
+);
 writeFileSync(
   join(root, 'logs/playwright-output.log'),
-  [
+  sanitizePaths([
     `Neon Relay verify — target=${target} — ${metrics.generatedAt}`,
     '',
     ...checks.map((c) => `${c.ok ? 'PASS' : 'FAIL'}  ${c.name}${c.detail ? ` — ${c.detail}` : ''}`),
@@ -373,9 +388,12 @@ writeFileSync(
     '',
     pass ? 'VERIFY: PASS (16/16, zero external, zero errors)' : 'VERIFY: FAIL (see blockers)',
     '',
-  ].join('\n'),
+  ].join('\n')),
 );
-writeFileSync(join(root, 'logs/metrics.json'), JSON.stringify(metrics, null, 2) + '\n');
+writeFileSync(
+  join(root, 'logs/metrics.json'),
+  sanitizePaths(JSON.stringify(metrics, null, 2)) + '\n',
+);
 
 console.log(
   pass

@@ -3,7 +3,8 @@
 ## Round 1 — headless agent trial (2026-12-30)
 
 Method: 20 full-length (60 s) bot-only games via
-`tools/stability.mjs` + 13 Node unit tests. No browser play was
+`tools/stability.mjs` + 13 Node unit tests (that round's count;
+current suite is 16/16). No browser play was
 possible (`vendor/playcanvas.min.js` pending), so this round says
 nothing about rendering, HUD, touch feel or human playability.
 Full record and R1–R5 scoring (4/10, pass = 10/10 not met):
@@ -49,9 +50,16 @@ No human trial has been recorded yet; none is claimed.
 ## Round 2 — browser agent trial (2026-12-30)
 
 Agent played seat 1 (key A) vs 3 bots in Chromium (SwiftShader),
-seed 42, 10 s match, to settlement: Player 2 (bot) won 5-4-2-0,
+seed 42, 10 s match, to settlement: seat scores P1=0, P2=5, P3=2,
+P4=4 (Player 2 bot won), Node unit tests 16/16 at delivery,
 catch/perfect judgements and pulse/eliminate/settlement events
 observed, engine 2.25.0, external requests 0, console/page errors 0
 (`logs/agent-trial-run.json`, `logs/settlement.png`). Software
 rendering runs below real-time (catch-up capped), so match wall time
 exceeds game time headlessly; no human trial is claimed.
+
+Note on bot behaviour: the rule bots play a conservative pass/catch
+strategy and do not actively overload, intercept or rescue
+(20-game stability: avgIntercepts=0, avgRescues=0); those mechanisms
+are exercised by Playwright assertions 03/04 in `?bots=0`
+pure-human mode instead.

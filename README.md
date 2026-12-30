@@ -40,7 +40,9 @@ the 4 touch zones. Hold to charge, release to pass to the next alive
 player; press while the ball flies to catch / perfect-intercept /
 rescue an overload throw (charge ≥ 90 flies wide). `P` pause, `R`
 restart from settlement. Bots fill empty seats to 4 by default
-(`?humans=1&players=4`); `?bots=0` is pure human input for all seats.
+(`?humans=1&players=4`). Pure-human same-screen play (2–4 humans, no
+bots) is `http://127.0.0.1:4173/reference/?bots=0&players=4`
+(`players=2..4`); `?bots=0` gives every seat human input.
 Seats sit on deck layers 0/1/2/1; the catch ray is cast at the
 attempter's layer height, and an active obstacle-pulse sector blocks
 catch rays from inside the sector. Obstacle pulses clear the holder's combo, the
@@ -64,6 +66,15 @@ npm run stability                            # 20 headless bot games -> logs/met
 npm ci && npx playwright install --with-deps chromium
 npm run verify                               # target gate, see below
 ```
+
+`npm run verify` takes no arguments: the `?seed=42&duration=10`
+match parameters are injected internally by the Playwright spec, not
+passed on the command line. Under SwiftShader software rendering the
+16 assertions take about 1.5–2 minutes; that is expected, not a hang.
+On a Linux machine without `sudo` (or on macOS/Windows), replace
+`npx playwright install --with-deps chromium` with
+`npx playwright install chromium` and provide system libraries
+separately if the browser fails to launch.
 
 Verified 2026-12-30 in a clean `npm ci` environment (Node v24.22.1,
 Playwright 1.66.1 bundled Chromium, viewport 1280x720, SwiftShader

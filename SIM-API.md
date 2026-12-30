@@ -68,6 +68,26 @@ Browser contract: `window.__GAME_STATE__()` returns
 `{implemented, engineVersion, ...snapshot}` frozen. Starter returns
 `implemented: false`.
 
+URL parameters map onto config in `reference/game.js`: `seed`,
+`duration` -> `durationSec`, `players`, `humans` pass through;
+`?bots=0` (pure-human same-screen mode) maps to
+`botsFill: false` with `humans` forced to `players`, so every seat
+takes human input. Any other/absent `bots` value keeps the default
+`botsFill: true` with bots filling seats `humans..players-1`.
+
+## Test hook boundary
+
+`window.__NEON_RELAY_TEST__` is a frozen test-only hook exposed by
+the reference page for deterministic end-to-end assertions:
+`{state, sim, stepOnce, setHeld}`. `state()` is the same frozen
+snapshot as `__GAME_STATE__()`; `stepOnce(inputs?)` advances exactly
+one 60 Hz tick (the first call latches off wall-clock auto-stepping
+so a test can drive ticks synchronously; restart or resume from
+pause re-enables auto-stepping); `setHeld(id, pressed)` sets a seat's
+held input. It is not part of the gameplay contract and changes no
+sim rules — the read-only `__GAME_STATE__()` snapshot above remains
+the acceptance state interface. The starter does not expose it.
+
 ## Determinism
 
 mulberry32 seeded RNG, integer milli-degree judgement layer, fixed

@@ -21,9 +21,10 @@ Finish one match, observe every R1–R5 behaviour, record evidence
 
 ## Status
 
-2026-12-30: headless sim-layer trial has run (`logs/agent-trial.md`);
-bot-rally deadlock was found, fixed, and evidence re-collected
-(sustained rally, 20/20 stability). R5 browser row remains 0/2
-unmeasured. The browser trial above remains to be executed by the
-reviewer once `vendor/playcanvas.min.js` is placed; its record
-supersedes the headless scores.
+2026-12-30: browser trial completed in Chromium (SwiftShader) with
+`vendor/playcanvas.min.js` in package. Agent played seat 1 vs 3 bots
+(seed 42, 10 s) to settlement; rubric total **10/10** on combined
+executable-assertion + browser-trial evidence. Record:
+`logs/agent-trial.md`, raw run `logs/agent-trial-run.json`,
+settlement screenshot `logs/settlement.png`. Earlier headless rounds
+in `logs/agent-trial.md` are superseded history.

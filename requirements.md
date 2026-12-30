@@ -2,12 +2,14 @@
 
 ## 1. Platform original requirement (verbatim, ClawHunt order #16640)
 
-> Source: Lux dispatch package 2026-12-29 (platform order page text).
+> Source: platform order page text, collected 2026-12-29. Winning
+> bid $98 against $113 platform escrow (stated outside the verbatim
+> block below).
 > The platform requirement is intentionally generic; it does NOT prescribe
 > the specific Neon Relay gameplay below.
 
 ```
-标题：[客户代发] B2 PlayCanvas·派对小游戏·专家·#07628（平台托管 $113），中标 $98
+标题：[客户代发] B2 PlayCanvas·派对小游戏·专家·#07628（平台托管 $113）
 
 【说明】本单由平台方代客户发布，是该数据采集需求的一个具体子项：一单交一件/一题。客户按下方标准逐件验收；预算在中标后由平台托管结算。
 【需求】完整游戏开发题（引擎：PlayCanvas）：从原始需求出发做出可玩、可验收的游戏版本。
@@ -33,8 +35,11 @@
   游戏内可视化射线，`__GAME_STATE__` 暴露判定详情，Node 单测组覆盖边界。
 - 障碍脉冲、环轨变速、连击计分、缩圈淘汰（50%/75% 时刻淘汰最低分，
   存活 >2 时每阶段淘汰 1 人，环半径 10→8→6）。
-- 规则机器人补位必做：同 `{pressed}` 输入接口，默认补满 4 人
-  （`humans` 参数控制真人席位，其余机器人）。
+- 规则机器人补位为附加工程机制（additional mechanism, not part of
+  the contracted 2–4 human same-screen input；用于单人体验与自动化
+  验收辅助，与 `DESIGN-CHANGELOG.md` 口径一致）：同 `{pressed}`
+  输入接口，默认补满 4 人（`humans` 参数控制真人席位，其余机器人）；
+  `?bots=0` 为纯真人同屏模式。
 - 固定种子（mulberry32）、60 Hz 固定 tick、整数角度判定层、
   只读 `window.__GAME_STATE__()` 冻结快照、防串键同按宽限 50 ms、
   暂停/结算/重开状态机，结算后输入锁定。
@@ -45,7 +50,8 @@
   （Playwright 16 断言对应 R1–R5、三态日志、agent rubric 每项 0/1/2
   总分 10、20 局稳定性）、设计改版记录/AI 开发轨迹/试玩反馈。
 - 复现：`npm ci && npx playwright install --with-deps chromium && npm run verify`
-  （`?seed=42&duration=10`）；门禁 16/16 PASS、console.error=0、
+  （`?seed=42&duration=10` 由测试脚本内部注入，无需手动传参）；
+  门禁 16/16 PASS、console.error=0、
   pageerror=0、exit 0。
 - 共同承诺：独立原创、第三方仅宽松开源（MIT/Apache-2.0）附
   `LICENSES.md` 名称/版本/上游/SPDX、授权覆盖 AI 训练评测改写再分发、
@@ -54,7 +60,10 @@
 
 URL 参数：`seed`（整数，uint32 回绕；缺省/非法为新序列）、
 `duration`（秒，钳制 3–600，默认 60）、`players`（2–4，默认 4）、
-`humans`（0–players，默认 1，其余机器人补位）。
+`humans`（0–players，默认 1，其余机器人补位）、
+`bots`（`bots=0` 纯真人同屏：全部席位真人输入、机器人关闭，
+等价于 `humans=players` 且 sim 配置 `botsFill=false`，见
+`SIM-API.md`；缺省或其它值时机器人按 `humans` 补位）。
 
 ## 3. Requirement map R1–R5 (self-defined, frozen 2026-12-30)
 
@@ -63,7 +72,7 @@ URL 参数：`seed`（整数，uint32 回绕；缺省/非法为新序列）、
 | R1 | 蓄力传球与射线接应判定（接应/完美截球/过载救援） | Playwright 01–04 + Node 单测判定组 | 传球目标/功率正确；接应、完美、截球、救援各至少一次成功且判定详情暴露；窗口外按键不误判 |
 | R2 | 固定种子确定性与同按宽限防串键 | Playwright 05–08 | 同种子同输入快照一致、异种子分叉；50 ms 内同按一起结算、超宽限先到胜；长按 repeat 只触发一次；四键/四区互不串扰 |
 | R3 | 机制层：障碍脉冲、环轨变速、连击、缩圈淘汰 | Playwright 09–11 | 脉冲命中清连击；变速事件发生且速度在表内；50%/75% 缩圈淘汰正确、环半径单调不增 |
-| R4 | 2–4 人同屏 + 机器人补位 + 暂停/结算/重开 | Playwright 12–14 | 机器人默认补满 4 人且能完成接应闭环；暂停冻结 tick；结算排名正确、输入锁定、重开清分 |
+| R4 | 2–4 人同屏（机器人补位为附加机制）+ 暂停/结算/重开 | Playwright 12–14 | 机器人默认补满 4 人且能完成接应闭环；暂停冻结 tick；结算排名正确、输入锁定、重开清分 |
 | R5 | 离线、零外联、HUD=状态、引擎版本 | Playwright 15–16 | PlayCanvas v2.x canvas 正常渲染、外部请求 0、console/pageerror 0、HUD 与 `__GAME_STATE__` 一致 |
 
 ## 4. Playwright 16 assertions (split, one mechanism each)

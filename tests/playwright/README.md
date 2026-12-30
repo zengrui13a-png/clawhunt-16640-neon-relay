@@ -23,8 +23,8 @@ additionally exercise the real keyboard, touch zones, pause, restart
 button, and HUD DOM. Assertion 15 registers the zero-external route
 guard plus console/pageerror collectors before `goto`.
 
-If the hook is missing (starter, partial, or reference before the hook
-lands) tests fail explicitly with that reason — nothing is skipped, and
+If the hook is missing (starter, or a build without the hook) tests
+fail explicitly with that reason — nothing is skipped, and
 there is no headless-sim fallback (the starter ships the same complete
 `sim.js`, so a fallback would let starter/partial pass). If the vendor
 engine is missing, 15/16 fail on `engineVersion: null` and the visible
@@ -33,12 +33,18 @@ engine is missing, 15/16 fail on `engineVersion: null` and the visible
 ## Run
 
 ```
-npm ci && npx playwright install chromium
+npm ci && npx playwright install --with-deps chromium
 npm run verify          # full gate: files + vendor hashes + sim tests + 16/16
-npm run three-states    # starter FAIL / partial FAIL / reference PASS
+npm run three-states    # starter 0/16 FAIL / partial (reference, grace+shrink broken) FAIL / reference 16/16 PASS
 npx playwright test     # suite only (starts tools/serve.mjs itself)
 ```
 
+On a Linux machine without `sudo` (or on macOS/Windows), use
+`npx playwright install chromium` instead of `--with-deps` and
+provide system libraries separately if the browser fails to launch.
+`npm run verify` takes no arguments — `?seed=42&duration=10` is
+injected internally by the spec — and takes about 1.5–2 minutes
+under SwiftShader.
 `NEON_TARGET=starter` runs the suite against the starter (must fail).
 `PLAYWRIGHT_CHROMIUM_EXECUTABLE_PATH` points Playwright at a system
 Chromium in sandboxes that block browser downloads.

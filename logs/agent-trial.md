@@ -23,9 +23,15 @@ evidence. Headless rounds below are history.
 
 ---
 
-## Current logic scoring (2026-12-30, supersedes the 4/10 round below)
-Headless/logic evidence only; browser rows unmeasured score 0, never 2.
-Browser trial to be run by reviewer after vendor placement.
+## Superseded logic-only round (historical, 2026-12-30)
+
+Historical record only — superseded by the browser round at the top
+of this file (10/10). The numbers below (throw=945, perfect=504,
+catch=429, avg best combo 15.7, pulse-hit=5) are that pre-3D-rework
+round's stability run; the final stability run after the 3D layered
+ray rework is throw=920, perfect=445, catch=458
+(`logs/stability-metrics.json`). At the time of this round the
+evidence was headless/logic only and browser rows scored 0.
 
 | ID | Score | Basis |
 |----|-------|-------|
@@ -35,9 +41,10 @@ Browser trial to be run by reviewer after vendor placement.
 | R4 bots fill 4, pause, settlement, restart | **1/2** | Bots fill 4, 20/20 settle legal winner/tie, pause/settlement-lock/restart unit-tested. Browser pause/restart keys unmeasured. |
 | R5 offline, HUD = state | **0/2** | Unmeasured: vendor missing in this package, no rendering/HUD/external-request evidence. 0 = no evidence, reviewer to run. |
 
-**Logic total: 5/10. Pass threshold 10/10 not met** until reviewer
-browser run (16/16, three-state reference PASS, settlement.png,
-browser agent trial) is merged.
+**Logic total at the time: 5/10 (historical).** The browser run
+(16/16, three-state reference PASS, settlement.png, browser agent
+trial 10/10) has since been completed and is recorded at the top of
+this file.
 
 ---
 
@@ -45,9 +52,9 @@ browser agent trial) is merged.
 
 The section below is the earlier 2026-12-30 headless round (4/10,
 13/13 unit tests, bot-rally deadlock not yet fixed). It is kept only
-as trial history and is **superseded** by the current logic scoring
-above (5/10, 14/14, deadlock fixed). Browser trial still pending
-vendor placement + reviewer browser run; R5 remains 0/2 unmeasured.
+as trial history and is **superseded** by the logic-only round above
+(5/10, 14/14, deadlock fixed) and in turn by the browser round at
+the top of this file (10/10, 16/16).
 
 ## What this round is — and is not
 
@@ -65,8 +72,8 @@ bots fill all 4 seats (`humans=0`), 60 s matches at 60 Hz.
 
 ## Evidence run 1 — 20-game stability (`npm run stability`)
 
-Real console output, 2026-12-30 (full per-game detail in
-`logs/metrics.json`):
+Real console output, 2026-12-30 (full per-game detail in that
+round's stability metrics; final run: `logs/stability-metrics.json`):
 
 ```
 stability: 20 games x 60s, bots fill 4 seats, headless sim
@@ -155,9 +162,13 @@ deterministic per-flight catch-timing offset (-12..+12 ticks) so bot
 catches mix perfect/ordinary. Regression test added
 (`bot relay does not deadlock after a catch`), Node suite now 14/14 PASS.
 
-Stability re-run after fix: 20/20 PASS, events throw=945, perfect=504,
-catch=429, pulse=88, speed=80, eliminate=40, drop=6, pulse-hit=5;
-winner distribution player0:1 player1:8 player2:2 player3:8 tie:1;
-seed42 replay identical. Detail: logs/stability-metrics.json.
+Stability re-run after fix (that round, pre-3D-rework): 20/20 PASS,
+events throw=945, perfect=504, catch=429, pulse=88, speed=80,
+eliminate=40, drop=6, pulse-hit=5; winner distribution player0:1
+player1:8 player2:2 player3:8 tie:1; seed42 replay identical.
+Final stability re-run after the 3D layered-ray rework:
+throw=920, perfect=445, catch=458, pulse-hit=6, avgBestCombo=15.25,
+winners player1:6 player2:7 player3:5 tie:2 — see
+`logs/stability-metrics.json`.
 Rubric R1/R3/R4 headless evidence is now sustained-relay; browser/render
 rows remain unmeasured until vendor file lands (R5 still 0, not claimed).
